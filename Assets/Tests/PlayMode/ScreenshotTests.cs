@@ -98,6 +98,64 @@ namespace Corehold.Tests
             Time.timeScale = 1f;
         }
 
+        // Links: the intro card of mission 1, a fresh link with its banner, the tower panel, the build badge, a late map.
+        [UnityTest]
+        public IEnumerator CaptureLinks()
+        {
+            Progress.ResetAll();
+            SceneManager.LoadScene("Main");
+            yield return null;
+            yield return null;
+            var game = Game.Instance;
+            Camera.main.aspect = Width / (float)Height;
+            game.LoadLevel(0);
+            yield return null;
+            Capture("links_intro");
+            var ok = GameObject.Find("IntroOk");
+            if (ok != null) ok.GetComponent<Button>().onClick.Invoke();
+            game.AddCoins(5000);
+
+            float r2 = game.Balance.links.range * game.Balance.links.range;
+            int a = 0, b = 1;
+            for (int i = 0; i < game.Spots.Count; i++)
+                for (int j = i + 1; j < game.Spots.Count; j++)
+                    if ((game.Spots[i].position - game.Spots[j].position).sqrMagnitude <= r2) { a = i; b = j; i = j = 999; }
+            game.Select(a);
+            game.TryBuild("mg");
+            game.Select(b);
+            yield return new WaitForSecondsRealtime(0.2f);
+            Capture("links_build_badge");
+            game.TryBuild("cannon");
+            game.StartNextWave();
+            for (int f = 0; f < 30; f++) yield return null;
+            Capture("links_formed");
+            game.Select(a);
+            yield return new WaitForSecondsRealtime(0.2f);
+            Capture("links_tower_panel");
+
+            game.LoadLevel(57);
+            for (int k = 0; k < 6; k++)
+            {
+                ok = GameObject.Find("IntroOk");
+                if (ok == null) break;
+                ok.GetComponent<Button>().onClick.Invoke();
+            }
+            game.AddCoins(20000);
+            var towers = game.Balance.towers;
+            for (int i = 0; i < game.Spots.Count; i++)
+            {
+                game.Select(i);
+                game.TryBuild(towers[(i * 3) % towers.Length].id);
+                for (int u = 0; u < i % 4; u++) game.TryUpgrade();
+            }
+            game.Deselect();
+            game.StartNextWave();
+            Time.timeScale = 2f;
+            for (int f = 0; f < 120; f++) yield return null;
+            Time.timeScale = 1f;
+            Capture("links_late");
+        }
+
         // App Store / Google Play screenshots in Store/screenshots/<set>/NN.png (iPhone 6.7" and 16:9 for Play).
         [UnityTest]
         public IEnumerator CaptureStoreScreenshots()

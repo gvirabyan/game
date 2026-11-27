@@ -119,6 +119,44 @@ namespace Corehold.Tests
             Assert.AreEqual(before + Formulas.SellValue(spent, game.Balance.economy), game.Coins);
         }
 
+        // Mission 1: a machine gun and a cannon on neighbouring pads link up (Crossfire) and both fire faster.
+        [UnityTest]
+        public IEnumerator Links_NeighbouringTowersLink_AndSellingBreaksTheLink()
+        {
+            yield return LoadScene();
+            var game = Game.Instance;
+            OpenLevel(1);
+            game.AddCoins(1000);
+
+            var spots = game.Spots;
+            float r2 = game.Balance.links.range * game.Balance.links.range;
+            int a = -1, b = -1;
+            for (int i = 0; i < spots.Count && a < 0; i++)
+                for (int j = i + 1; j < spots.Count; j++)
+                    if ((spots[i].position - spots[j].position).sqrMagnitude <= r2) { a = i; b = j; break; }
+            Assert.GreaterOrEqual(a, 0, "no neighbouring pads in mission 1");
+
+            game.Select(a);
+            Click("Build_mg");
+            Assert.AreEqual(0, game.Links.Count);
+            var mg = spots[a].tower;
+            float baseRate = Formulas.TowerFireRate(mg, mg.level);
+
+            game.Select(b);
+            yield return new WaitForSecondsRealtime(0.15f);     // build panel refresh
+            Assert.IsTrue(GameObject.Find("Build_cannon/LinkBadge") != null, "build card does not show the link");
+            Click("Build_cannon");
+            Assert.AreEqual(1, game.Links.Count, "towers did not link");
+            Assert.AreEqual("crossfire", game.Links[0].config.id);
+            Assert.Greater(Formulas.TowerFireRate(mg, mg.level), baseRate * 1.2f, "link bonus not applied");
+            Assert.AreEqual(1, spots[b].tower.links.Count);
+            Assert.IsTrue(GameObject.Find("LinkBanner") != null, "link banner not shown");
+
+            Click("SellButton");
+            Assert.AreEqual(0, game.Links.Count, "link survived selling a tower");
+            Assert.AreEqual(baseRate, Formulas.TowerFireRate(mg, mg.level), 1e-4f);
+        }
+
         [UnityTest]
         public IEnumerator Missions_UnlockInOrder_AndAreWonWithFullDefence()
         {

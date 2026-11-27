@@ -137,5 +137,9 @@ adb shell am start -n com.virabyan.bastionroad/com.unity3d.player.UnityPlayerGam
 - Towers change look per level: `Models.TowerBase(level)` / `Models.Turret(id, level)`, swapped on upgrade.
 - Camera: pinch (or mouse wheel) zooms up to `Game.MaxZoom`, one-finger drag pans when zoomed; a tap is a press
   that ends without moving. `Game.Zoom` is exposed for screenshots.
+- Links (the game's signature mechanic, v1.1): two different towers on pads within `links.range` form a named combo from
+  `links.combos` in balance.json (effects on both towers: damage/rate/range share, ignite, shatter, chill, chain, hitsAir;
+  at most `maxPerTower` per tower, closest pairs first). `Game.RebuildLinks` runs on build/sell; cables are pooled `Link`s.
+  UI: banner `LinkBanner`, card badge `Build_<id>/LinkBadge`, list in TowerPanel, a "NEW LINK" intro card. Names: `link.<id>`.
 - Stress mode keeps exactly `Game.StressEnemyCount` enemies walking (leaks loop back to the start, no lives lost).
 - Commit at every working milestone with a descriptive message.

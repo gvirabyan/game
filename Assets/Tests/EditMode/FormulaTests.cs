@@ -131,6 +131,57 @@ namespace Corehold.Tests
         [System.Serializable] class LocLanguage { public string code; }
         [System.Serializable] class LocEntry { public string key; public string[] values; }
 
+        // Links: valid towers, unique ids, a name in the localization, at least one effect, and every tower takes part.
+        [Test]
+        public void Links_AreValid_AndEveryTowerHasPartners()
+        {
+            var b = Balance.Load();
+            var json = Resources.Load<TextAsset>("localization").text;
+            var data = JsonUtility.FromJson<LocFile>(json);
+            Assert.NotNull(b.links, "balance.json has no links");
+            Assert.Greater(b.links.range, 0f);
+            Assert.GreaterOrEqual(b.links.maxPerTower, 1);
+            var ids = new System.Collections.Generic.HashSet<string>();
+            foreach (var c in b.links.combos)
+            {
+                Assert.IsTrue(ids.Add(c.id), "duplicate link " + c.id);
+                Assert.NotNull(b.Tower(c.a), c.id);
+                Assert.NotNull(b.Tower(c.b), c.id);
+                Assert.AreNotEqual(c.a, c.b, c.id);
+                Assert.AreSame(c, b.links.Find(c.b, c.a), c.id + ": another link uses the same pair");
+                Assert.IsTrue(c.damage > 0 || c.rate > 0 || c.range > 0 || c.ignite > 0 || c.shatter > 0 || c.chill > 0 || c.chain > 0 || c.hitsAir,
+                    c.id + " does nothing");
+                Assert.IsTrue(System.Array.Exists(data.entries, e => e.key == "link." + c.id), c.id + " has no name");
+                Assert.DoesNotThrow(() => Art.Hex(c.color), c.id);
+            }
+            foreach (var t in b.towers)
+                Assert.GreaterOrEqual(System.Array.FindAll(b.links.combos, c => c.Has(t.id)).Length, 2, t.id + " has too few links");
+            // The very first mission already offers a link.
+            Assert.IsTrue(System.Array.Exists(b.links.combos, c => c.Unlock(b.campaign) == 1), "no link in mission 1");
+        }
+
+        // Every map has pads close enough to link towers.
+        [Test]
+        public void Links_EveryMapHasLinkablePads()
+        {
+            var b = Balance.Load();
+            var maps = new System.Collections.Generic.List<Vector2[]>();
+            foreach (var l in b.levels) maps.Add(l.spots);
+            maps.Add(b.endless.spots);
+            float r2 = b.links.range * b.links.range;
+            int least = int.MaxValue;
+            foreach (var spots in maps)
+            {
+                int pairs = 0;
+                for (int i = 0; i < spots.Length; i++)
+                    for (int j = i + 1; j < spots.Length; j++)
+                        if ((spots[i] - spots[j]).sqrMagnitude <= r2) pairs++;
+                least = Mathf.Min(least, pairs);
+                Assert.GreaterOrEqual(pairs, 4, "a map has too few linkable pad pairs");
+            }
+            Debug.Log($"[FormulaTests] fewest linkable pad pairs on a map: {least}");
+        }
+
         [Test]
         public void TowerAttackKindsAreKnown()
         {

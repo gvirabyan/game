@@ -427,6 +427,30 @@
     }
   ],
   "_levels": "Missions are generated (see campaign). Map coordinates: landscape, x from -8.5 to 8.5, pads inside y -4.7..3.6.",
+  "links": {
+    "_readme": "Two different towers on pads at most `range` apart form a named link; every effect applies to both towers. Shares: damage/rate/range 0.25 = +25%. ignite = burn dps on hit (igniteTime s), shatter = bonus damage share vs slowed enemies, chill = slow share on hit (chillTime s), chain = extra tesla jumps, hitsAir = ground towers also hit aircraft. A tower joins at most maxPerTower links, closest pairs first.",
+    "range": 2.5,
+    "maxPerTower": 2,
+    "igniteTime": 2.0,
+    "chillTime": 1.0,
+    "combos": [
+      {"id": "crossfire", "a": "mg", "b": "cannon", "color": "FFD24A", "rate": 0.25},
+      {"id": "flak", "a": "cannon", "b": "aa", "color": "FF6B6B", "hitsAir": true, "damage": 0.15},
+      {"id": "skyguard", "a": "mg", "b": "aa", "color": "6FC3FF", "range": 0.2},
+      {"id": "incendiary", "a": "mg", "b": "flame", "color": "FF8A3D", "ignite": 6},
+      {"id": "napalm", "a": "cannon", "b": "flame", "color": "FF5A1F", "ignite": 12},
+      {"id": "overcharge", "a": "mg", "b": "tesla", "color": "9EE8FF", "damage": 0.25},
+      {"id": "ion", "a": "aa", "b": "tesla", "color": "B48CFF", "damage": 0.3},
+      {"id": "barrage", "a": "cannon", "b": "mortar", "color": "E0B070", "rate": 0.25},
+      {"id": "firestorm", "a": "mortar", "b": "flame", "color": "FF7040", "ignite": 15},
+      {"id": "spotter", "a": "sniper", "b": "mortar", "color": "C9D36A", "range": 0.3},
+      {"id": "overwatch", "a": "sniper", "b": "mg", "color": "FFF1B0", "rate": 0.3},
+      {"id": "thermal", "a": "flame", "b": "cryo", "color": "FF9EC8", "shatter": 0.6},
+      {"id": "superconductor", "a": "tesla", "b": "cryo", "color": "7FFFE0", "chain": 2, "range": 0.15},
+      {"id": "deepfreeze", "a": "sniper", "b": "cryo", "color": "A8D8FF", "shatter": 0.6},
+      {"id": "avalanche", "a": "mortar", "b": "cryo", "color": "DDEEFF", "chill": 0.35}
+    ]
+  },
   "endless": {
     "_readme": "Endless mode: waves are generated from a threat budget; enemies unlock by wave; every bossEvery-th wave adds bosses, cycling through all boss types.",
     "name": "Endless",
