@@ -30,6 +30,19 @@ workflows:
       tag_patterns:
         - pattern: 'v*'
     scripts:
+      - name: Use the Xcode export from the ios-export branch
+        script: |
+          cd "$CM_BUILD_DIR"
+          echo "Building ref: ${CM_TAG:-$CM_BRANCH} at $(git rev-parse --short HEAD)"
+          # The export lives only on ios-export (and its v* tags). A build started from main has no Builds/iOS:
+          # switch the checkout to the latest ios-export then.
+          if [ ! -d Builds/iOS ]; then
+            echo "Builds/iOS is missing here, checking out origin/ios-export"
+            git fetch origin ios-export
+            git checkout -f FETCH_HEAD
+            echo "Now at $(git rev-parse --short HEAD)"
+          fi
+          test -f Builds/iOS/Info.plist
       - name: Fetch Git LFS files (UnityRuntime, *.a)
         script: |
           cd "$CM_BUILD_DIR" && git lfs install && git lfs pull
