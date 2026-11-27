@@ -417,6 +417,7 @@ struct List_1_t803345A2608AC0FE0B232DF70BA6DD3A04A07154;
 struct List_1_t6FBF976E05F94533BA8C3263ADC352424BFE56F7;
 struct List_1_t08F5F264E0D9ACD5DB906651E321371C4D8B9308;
 struct List_1_t43911CF866B8CA8D4CDBB1C2E90F20AADE771472;
+struct List_1_tA083F09BCCF7E96A5DF1AC0C823320E3A398C6C6;
 struct List_1_t4A27DCC9A4080D8DA642DEA4EFFEBA72D6471715;
 struct List_1_t01207CE5982A7640E56B1F9F672A06F96B09367A;
 struct List_1_t1FDED00FA37F39564E09D01CFDF33C22BCF5C8A7;
@@ -513,7 +514,7 @@ struct List_1_t3A511618E31C01BE3D1EA788ABB9AD6F354E8485;
 struct List_1_t26341617DEEF2F474C452D0114883D846E7447E7;
 struct List_1_tE250E7115251CE18B77DAB637654B67982239650;
 struct NativePagedList_1_tEBFD84343834CFE74C052BA60816E83FEE4F06DC;
-struct Queue_1_tBBA3E8548427DE03BB0B96D374140E796C91AE3D;
+struct Queue_1_tCBCB4FF08D82DC0C86901879CDACF212E4BF130D;
 struct Queue_1_t511BA32B92964BEC1458E4CF6F295292576243B8;
 struct Queue_1_tCA24E420CB13C6411AEFC3ECE9E62219F7937A1E;
 struct Queue_1_t9F41BF6CFC5D32AA799C92FDAE83FEBE7D98DAC9;
@@ -2623,11 +2624,6 @@ struct ValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242
 	bool ___Item1;
 	int64_t ___Item2;
 };
-struct ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F 
-{
-	bool ___Item1;
-	Il2CppSharedGenericObject* ___Item2;
-};
 struct ValueTuple_2_t973F7AB0EF5DD3619E518A966941F10D8098F52D 
 {
 	int32_t ___Item1;
@@ -2658,6 +2654,11 @@ struct ValueTuple_2_tFDE11C0699A1153E4950FD16F50D1802C3A289BB
 	int32_t ___Item1;
 	Il2CppChar ___Item2;
 };
+struct ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A 
+{
+	int32_t ___Item1;
+	Il2CppSharedGenericObject* ___Item2;
+};
 struct ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8 
 {
 	int32_t ___Item1;
@@ -2680,6 +2681,13 @@ struct ValueTuple_3_tE0F73B81BF653315CC1CF7A9E3E8E51FC342CF97
 	int32_t ___Item1;
 	int32_t ___Item2;
 	int32_t ___Item3;
+};
+struct ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA 
+{
+	float ___Item1;
+	int32_t ___Item2;
+	int32_t ___Item3;
+	Il2CppSharedGenericObject* ___Item4;
 };
 struct Alloc_t78312CFE58F38082281E80E297AE6176BD2BD8AE 
 {
@@ -6993,13 +7001,6 @@ struct Enumerator_tE0CCA12A1D3E2B1904CF12573850F96DA185DBBD
 	int32_t ____version;
 	NativeSlice_1_t8E27FA1E73FC8A04E990C238360882D58A2DB2F9 ____current;
 };
-struct Enumerator_t23047EBEE67ED8281B26116D707249B496DD26D1 
-{
-	Queue_1_tBBA3E8548427DE03BB0B96D374140E796C91AE3D* ____q;
-	int32_t ____version;
-	int32_t ____index;
-	ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F ____currentElement;
-};
 struct Enumerator_tE552E4B9A903EC8C8676AF7F8F1B42407A615707 
 {
 	List_1_t803345A2608AC0FE0B232DF70BA6DD3A04A07154* ____list;
@@ -7013,6 +7014,20 @@ struct Enumerator_t466EFF42AEF709262F3F4FE63CCE5B170BB6212D
 	int32_t ____index;
 	int32_t ____version;
 	ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A ____current;
+};
+struct Enumerator_t1CF6B3A7BF35CBC5F34C0DBDE6DD568C3CB76522 
+{
+	Queue_1_tCBCB4FF08D82DC0C86901879CDACF212E4BF130D* ____q;
+	int32_t ____version;
+	int32_t ____index;
+	ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A ____currentElement;
+};
+struct Enumerator_t11171F1B80CDBE5A3C830F517D2C15C6AF8FC89F 
+{
+	List_1_tA083F09BCCF7E96A5DF1AC0C823320E3A398C6C6* ____list;
+	int32_t ____index;
+	int32_t ____version;
+	ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA ____current;
 };
 struct Enumerator_t42D4322AA04B9A4511D3549D374BA8D394769B7C 
 {
@@ -19963,6 +19978,12 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], *((int32_t*)args[1]), *((int32_t*)args[2]), *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[3]), (void*)args[4], methodMetadata);
 }
 
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, void* p1, int32_t p2, int32_t p3, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p4, void* p5, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], *((int32_t*)args[1]), *((int32_t*)args[2]), *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[3]), (void*)args[4], methodMetadata);
+}
+
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef int32_t (*Func)(void* obj, void* p1, int32_t p2, int32_t p3, void* p4, void* p5, const RuntimeMethod* method);
@@ -21241,6 +21262,12 @@ void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t
 	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], (void*)args[1], *((float*)args[2]), (void*)args[3], methodMetadata);
 }
 
+void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef uint8_t (*Func)(void* obj, void* p1, void* p2, float p3, uint8_t p4, const RuntimeMethod* method);
+	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], (void*)args[1], *((float*)args[2]), *((uint8_t*)args[3]), methodMetadata);
+}
+
 void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_UInt16_tF4C148C876015C212FD72652D0B6ED8CC247A455_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef uint8_t (*Func)(void* obj, void* p1, void* p2, uint16_t p3, void* p4, const RuntimeMethod* method);
@@ -21533,6 +21560,12 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_
 {
 	typedef int32_t (*Func)(void* obj, void* p1, ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 p2, int32_t p3, int32_t p4, const RuntimeMethod* method);
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[1]), *((int32_t*)args[2]), *((int32_t*)args[3]), methodMetadata);
+}
+
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, void* p1, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p2, int32_t p3, int32_t p4, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[1]), *((int32_t*)args[2]), *((int32_t*)args[3]), methodMetadata);
 }
 
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -22655,6 +22688,12 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t6
 {
 	typedef int32_t (*Func)(void* obj, int32_t p1, int32_t p2, ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 p3, void* p4, const RuntimeMethod* method);
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), *((int32_t*)args[1]), *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[2]), (void*)args[3], methodMetadata);
+}
+
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, int32_t p1, int32_t p2, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p3, void* p4, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), *((int32_t*)args[1]), *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[2]), (void*)args[3], methodMetadata);
 }
 
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -24053,6 +24092,12 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Rect_tA04
 {
 	typedef void (*Func)(void* obj, Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D p1, int32_t p2, int32_t p3, uint8_t p4, const RuntimeMethod* method);
 	((Func)methodPointer)(obj, *((Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D*)args[0]), *((int32_t*)args[1]), *((int32_t*)args[2]), *((uint8_t*)args[3]), methodMetadata);
+}
+
+void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef void (*Func)(void* obj, float p1, int32_t p2, int32_t p3, void* p4, const RuntimeMethod* method);
+	((Func)methodPointer)(obj, *((float*)args[0]), *((int32_t*)args[1]), *((int32_t*)args[2]), (void*)args[3], methodMetadata);
 }
 
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -26989,6 +27034,12 @@ void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTupl
 	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[0]), *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[1]), methodMetadata);
 }
 
+void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef uint8_t (*Func)(void* obj, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p1, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p2, const RuntimeMethod* method);
+	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[0]), *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[1]), methodMetadata);
+}
+
 void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Nullable_1_t3D746CBB6123D4569FF4DEA60BC4240F32C6FE75 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef uint8_t (*Func)(void* obj, void* p1, Nullable_1_t3D746CBB6123D4569FF4DEA60BC4240F32C6FE75 p2, const RuntimeMethod* method);
@@ -28811,6 +28862,18 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTup
 {
 	typedef int32_t (*Func)(void* obj, ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 p1, void* p2, const RuntimeMethod* method);
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[0]), (void*)args[1], methodMetadata);
+}
+
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p1, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p2, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[0]), *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[1]), methodMetadata);
+}
+
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p1, void* p2, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[0]), (void*)args[1], methodMetadata);
 }
 
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -32125,12 +32188,6 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t68
 	((Func)methodPointer)(obj, *((int32_t*)args[0]), *((TimingData_t34EB470E0DBA11A81771B37FE248222F8768264C*)args[1]), methodMetadata);
 }
 
-void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef void (*Func)(void* obj, int32_t p1, ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F p2, const RuntimeMethod* method);
-	((Func)methodPointer)(obj, *((int32_t*)args[0]), *((ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F*)args[1]), methodMetadata);
-}
-
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef void (*Func)(void* obj, int32_t p1, ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 p2, const RuntimeMethod* method);
@@ -32179,6 +32236,12 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t68
 	((Func)methodPointer)(obj, *((int32_t*)args[0]), *((ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A*)args[1]), methodMetadata);
 }
 
+void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef void (*Func)(void* obj, int32_t p1, ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A p2, const RuntimeMethod* method);
+	((Func)methodPointer)(obj, *((int32_t*)args[0]), *((ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A*)args[1]), methodMetadata);
+}
+
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef void (*Func)(void* obj, int32_t p1, ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE p2, const RuntimeMethod* method);
@@ -32195,6 +32258,12 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t68
 {
 	typedef void (*Func)(void* obj, int32_t p1, ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 p2, const RuntimeMethod* method);
 	((Func)methodPointer)(obj, *((int32_t*)args[0]), *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[1]), methodMetadata);
+}
+
+void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef void (*Func)(void* obj, int32_t p1, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p2, const RuntimeMethod* method);
+	((Func)methodPointer)(obj, *((int32_t*)args[0]), *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[1]), methodMetadata);
 }
 
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -35881,12 +35950,6 @@ void RuntimeInvoker_InstValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242_V
 	*((ValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], methodMetadata);
 }
 
-void RuntimeInvoker_InstValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (*Func)(void* obj, int32_t p1, const RuntimeMethod* method);
-	*((ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), methodMetadata);
-}
-
 void RuntimeInvoker_InstValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (*Func)(void* obj, void* p1, const RuntimeMethod* method);
@@ -35959,6 +36022,12 @@ void RuntimeInvoker_InstValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_I
 	*((ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), methodMetadata);
 }
 
+void RuntimeInvoker_InstValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (*Func)(void* obj, int32_t p1, const RuntimeMethod* method);
+	*((ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), methodMetadata);
+}
+
 void RuntimeInvoker_InstValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE (*Func)(void* obj, void* p1, const RuntimeMethod* method);
@@ -35987,6 +36056,18 @@ void RuntimeInvoker_InstValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_I
 {
 	typedef ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 (*Func)(void* obj, int32_t p1, const RuntimeMethod* method);
 	*((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), methodMetadata);
+}
+
+void RuntimeInvoker_InstValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (*Func)(void* obj, void* p1, const RuntimeMethod* method);
+	*((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)returnAddress) = ((Func)methodPointer)(obj, (void*)args[0], methodMetadata);
+}
+
+void RuntimeInvoker_InstValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (*Func)(void* obj, int32_t p1, const RuntimeMethod* method);
+	*((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)returnAddress) = ((Func)methodPointer)(obj, *((int32_t*)args[0]), methodMetadata);
 }
 
 void RuntimeInvoker_InstVoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_KeyValuePair_2_tEB5CFC17B6D8F2A082613AF75FCB091A2A4EB826 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -37339,12 +37420,6 @@ void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTupl
 	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242*)args[0]), methodMetadata);
 }
 
-void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef uint8_t (*Func)(void* obj, ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F p1, const RuntimeMethod* method);
-	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F*)args[0]), methodMetadata);
-}
-
 void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef uint8_t (*Func)(void* obj, ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 p1, const RuntimeMethod* method);
@@ -37429,6 +37504,12 @@ void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTupl
 	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tFDE11C0699A1153E4950FD16F50D1802C3A289BB*)args[0]), methodMetadata);
 }
 
+void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef uint8_t (*Func)(void* obj, ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A p1, const RuntimeMethod* method);
+	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A*)args[0]), methodMetadata);
+}
+
 void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef uint8_t (*Func)(void* obj, ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8 p1, const RuntimeMethod* method);
@@ -37493,6 +37574,12 @@ void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTupl
 {
 	typedef uint8_t (*Func)(void* obj, ValueTuple_4_t7FFAD8AC3CF2E081D35824214CADB9CE827B1728 p1, const RuntimeMethod* method);
 	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_t7FFAD8AC3CF2E081D35824214CADB9CE827B1728*)args[0]), methodMetadata);
+}
+
+void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef uint8_t (*Func)(void* obj, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p1, const RuntimeMethod* method);
+	*((uint8_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[0]), methodMetadata);
 }
 
 void RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_5_t558B9F95CA55DE5694FC58A3BEAE441BF728FB57 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -41239,12 +41326,6 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTup
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242*)args[0]), methodMetadata);
 }
 
-void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef int32_t (*Func)(void* obj, ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F p1, const RuntimeMethod* method);
-	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F*)args[0]), methodMetadata);
-}
-
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef int32_t (*Func)(void* obj, ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 p1, const RuntimeMethod* method);
@@ -41329,6 +41410,12 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTup
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tFDE11C0699A1153E4950FD16F50D1802C3A289BB*)args[0]), methodMetadata);
 }
 
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A p1, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A*)args[0]), methodMetadata);
+}
+
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef int32_t (*Func)(void* obj, ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8 p1, const RuntimeMethod* method);
@@ -41393,6 +41480,12 @@ void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTup
 {
 	typedef int32_t (*Func)(void* obj, ValueTuple_4_t7FFAD8AC3CF2E081D35824214CADB9CE827B1728 p1, const RuntimeMethod* method);
 	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_t7FFAD8AC3CF2E081D35824214CADB9CE827B1728*)args[0]), methodMetadata);
+}
+
+void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* obj, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p1, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)(obj, *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[0]), methodMetadata);
 }
 
 void RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_5_t558B9F95CA55DE5694FC58A3BEAE441BF728FB57 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -46453,12 +46546,6 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Unmanaged
 	((Func)methodPointer)(obj, *((UnmanagedRefCountedList_1_t8B02F7EA0267E2F24A9C139864512B7B0BBE81BC*)args[0]), methodMetadata);
 }
 
-void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef void (*Func)(void* obj, ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F p1, const RuntimeMethod* method);
-	((Func)methodPointer)(obj, *((ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F*)args[0]), methodMetadata);
-}
-
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef void (*Func)(void* obj, ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 p1, const RuntimeMethod* method);
@@ -46507,6 +46594,12 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTupl
 	((Func)methodPointer)(obj, *((ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A*)args[0]), methodMetadata);
 }
 
+void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef void (*Func)(void* obj, ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A p1, const RuntimeMethod* method);
+	((Func)methodPointer)(obj, *((ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A*)args[0]), methodMetadata);
+}
+
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef void (*Func)(void* obj, ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE p1, const RuntimeMethod* method);
@@ -46523,6 +46616,12 @@ void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTupl
 {
 	typedef void (*Func)(void* obj, ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 p1, const RuntimeMethod* method);
 	((Func)methodPointer)(obj, *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[0]), methodMetadata);
+}
+
+void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef void (*Func)(void* obj, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p1, const RuntimeMethod* method);
+	((Func)methodPointer)(obj, *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[0]), methodMetadata);
 }
 
 void RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -49843,12 +49942,6 @@ void RuntimeInvoker_InstEnumerator_tBC542700822D291E0D2BABBE7814E42A93ED5EAE (Il
 	*((Enumerator_tBC542700822D291E0D2BABBE7814E42A93ED5EAE*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
 }
 
-void RuntimeInvoker_InstEnumerator_t23047EBEE67ED8281B26116D707249B496DD26D1 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef Enumerator_t23047EBEE67ED8281B26116D707249B496DD26D1 (*Func)(void* obj, const RuntimeMethod* method);
-	*((Enumerator_t23047EBEE67ED8281B26116D707249B496DD26D1*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
-}
-
 void RuntimeInvoker_InstEnumerator_tB64FAFECB46D00E34CC7676DA85806A55961E26E (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef Enumerator_tB64FAFECB46D00E34CC7676DA85806A55961E26E (*Func)(void* obj, const RuntimeMethod* method);
@@ -49879,6 +49972,12 @@ void RuntimeInvoker_InstEnumerator_t466EFF42AEF709262F3F4FE63CCE5B170BB6212D (Il
 	*((Enumerator_t466EFF42AEF709262F3F4FE63CCE5B170BB6212D*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
 }
 
+void RuntimeInvoker_InstEnumerator_t1CF6B3A7BF35CBC5F34C0DBDE6DD568C3CB76522 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef Enumerator_t1CF6B3A7BF35CBC5F34C0DBDE6DD568C3CB76522 (*Func)(void* obj, const RuntimeMethod* method);
+	*((Enumerator_t1CF6B3A7BF35CBC5F34C0DBDE6DD568C3CB76522*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
+}
+
 void RuntimeInvoker_InstEnumerator_tC8B87E820DA0B9E97586272173953E0484ABA570 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef Enumerator_tC8B87E820DA0B9E97586272173953E0484ABA570 (*Func)(void* obj, const RuntimeMethod* method);
@@ -49889,6 +49988,12 @@ void RuntimeInvoker_InstEnumerator_t9100557FBA19CF3E6AD634DE6177F7F51AE6A12B (Il
 {
 	typedef Enumerator_t9100557FBA19CF3E6AD634DE6177F7F51AE6A12B (*Func)(void* obj, const RuntimeMethod* method);
 	*((Enumerator_t9100557FBA19CF3E6AD634DE6177F7F51AE6A12B*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
+}
+
+void RuntimeInvoker_InstEnumerator_t11171F1B80CDBE5A3C830F517D2C15C6AF8FC89F (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef Enumerator_t11171F1B80CDBE5A3C830F517D2C15C6AF8FC89F (*Func)(void* obj, const RuntimeMethod* method);
+	*((Enumerator_t11171F1B80CDBE5A3C830F517D2C15C6AF8FC89F*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
 }
 
 void RuntimeInvoker_InstEnumerator_t9088FC23F01997F1718A1C16C5317EA0D8788D64 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -53911,12 +54016,6 @@ void RuntimeInvoker_InstValueTuple_2_tAC09A94984283F831036E5D9BFBAECBCBACE53AA (
 	*((ValueTuple_2_tAC09A94984283F831036E5D9BFBAECBCBACE53AA*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
 }
 
-void RuntimeInvoker_InstValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
-{
-	typedef ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (*Func)(void* obj, const RuntimeMethod* method);
-	*((ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
-}
-
 void RuntimeInvoker_InstValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 (*Func)(void* obj, const RuntimeMethod* method);
@@ -53983,6 +54082,12 @@ void RuntimeInvoker_InstValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A (
 	*((ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
 }
 
+void RuntimeInvoker_InstValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (*Func)(void* obj, const RuntimeMethod* method);
+	*((ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
+}
+
 void RuntimeInvoker_InstValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE (*Func)(void* obj, const RuntimeMethod* method);
@@ -53999,6 +54104,12 @@ void RuntimeInvoker_InstValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 (
 {
 	typedef ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 (*Func)(void* obj, const RuntimeMethod* method);
 	*((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
+}
+
+void RuntimeInvoker_InstValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA (*Func)(void* obj, const RuntimeMethod* method);
+	*((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)returnAddress) = ((Func)methodPointer)(obj, methodMetadata);
 }
 
 void RuntimeInvoker_InstVoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -58627,6 +58738,12 @@ void RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2
 	*((int32_t*)returnAddress) = ((Func)methodPointer)((void*)args[0], *((int32_t*)args[1]), *((int32_t*)args[2]), *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[3]), (void*)args[4], methodMetadata);
 }
 
+void RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* p1, int32_t p2, int32_t p3, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p4, void* p5, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)((void*)args[0], *((int32_t*)args[1]), *((int32_t*)args[2]), *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[3]), (void*)args[4], methodMetadata);
+}
+
 void RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
 {
 	typedef int32_t (*Func)(void* p1, int32_t p2, int32_t p3, void* p4, void* p5, const RuntimeMethod* method);
@@ -60485,6 +60602,12 @@ void RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2
 {
 	typedef int32_t (*Func)(void* p1, ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4 p2, int32_t p3, int32_t p4, const RuntimeMethod* method);
 	*((int32_t*)returnAddress) = ((Func)methodPointer)((void*)args[0], *((ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4*)args[1]), *((int32_t*)args[2]), *((int32_t*)args[3]), methodMetadata);
+}
+
+void RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef int32_t (*Func)(void* p1, ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA p2, int32_t p3, int32_t p4, const RuntimeMethod* method);
+	*((int32_t*)returnAddress) = ((Func)methodPointer)((void*)args[0], *((ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA*)args[1]), *((int32_t*)args[2]), *((int32_t*)args[3]), methodMetadata);
 }
 
 void RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -63785,6 +63908,12 @@ void RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU
 {
 	typedef float (*Func)(void* p1, float p2, float p3, const RuntimeMethod* method);
 	*((float*)returnAddress) = ((Func)methodPointer)((void*)args[0], *((float*)args[1]), *((float*)args[2]), methodMetadata);
+}
+
+void RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3 (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
+{
+	typedef float (*Func)(float p1, float p2, uint8_t p3, const RuntimeMethod* method);
+	*((float*)returnAddress) = ((Func)methodPointer)(*((float*)args[0]), *((float*)args[1]), *((uint8_t*)args[2]), methodMetadata);
 }
 
 void RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C (Il2CppMethodPointer methodPointer, const RuntimeMethod* methodMetadata, void* obj, void** args, void* returnAddress)
@@ -72788,7 +72917,7 @@ void RuntimeInvoker_StaticDomainReloadPhaseScope_t57E238DD249B00CF6B34284A000AF2
 }
 
 IL2CPP_EXTERN_C const InvokerMethod g_Il2CppInvokerPointers[];
-const InvokerMethod g_Il2CppInvokerPointers[8761] = 
+const InvokerMethod g_Il2CppInvokerPointers[8780] = 
 {
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Color_tD001788D726C3A7F1379BEED0260B9591F440C1F_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Color_tD001788D726C3A7F1379BEED0260B9591F440C1F_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7_Vector2_t1FD6F485C871E832B347AB2DC8CBA08B739D8DF7_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -73073,6 +73202,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -73268,6 +73398,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int64_t092CFB123BE63C28ACDAF65C68F21A526050DBA3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_SByte_tFEFFEF5D2FEBF5207950AE6FAC150FC53B668DB5_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
+	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_UInt16_tF4C148C876015C212FD72652D0B6ED8CC247A455_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_UInt32_t1833D51FFA667B18A5AA4B8D34DE284F8495D29B_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_UInt64_t8F12534CC8FC4B5860F2A2CD1EE79D322E7A41AF_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -73311,6 +73442,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_UInt16_tF4C148C876015C212FD72652D0B6ED8CC247A455_UInt16_tF4C148C876015C212FD72652D0B6ED8CC247A455,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Angle_t0229F612898D65B3CC646C40A32D93D8A33C1DFC_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
@@ -73496,6 +73628,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Color_tD001788D726C3A7F1379BEED0260B9591F440C1F_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -73715,6 +73848,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_NativeTextInfo_t374114235115CC53DD8E337DD2ECB1EE4504FE19_NativeTextGenerationSettings_t2F77A4671666C1EB65AADCE42D64244F0168A62A_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_PhysicsScene_t55222DD37072E8560EE054A07C0E3FE391D9D9DE_IntPtr_t_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Rect_tA04E0F8A1830E767F40FB27ECD8D309303571F0D_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
+	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C,
@@ -74132,6 +74266,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4,
+	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Nullable_1_t3D746CBB6123D4569FF4DEA60BC4240F32C6FE75,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
@@ -74426,6 +74561,8 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Color_tD001788D726C3A7F1379BEED0260B9591F440C1F,
@@ -74964,7 +75101,6 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_TextProcessingStack_1_t55A763D818D5D4242DE7963678CB7C88A2F75391,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_TextProcessingStack_1_tBF7DB319398E92ABB788E50B11047C72595F6584,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_TimingData_t34EB470E0DBA11A81771B37FE248222F8768264C,
-	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t930E4C918FE0A1A685E645600DBE511BCB8D602D,
@@ -74973,9 +75109,11 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t3D83F06DAFCDEAE1BE46C5BB5C91215033CE4F92,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A,
+	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t160BACC4E61B46EAF2A04171E8D78D2B7B18A826,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4,
+	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ATGMeshInfo_t92E7F6713ADB43FC6EB49CEEC1DF4FAFC5C78A9E,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Angle_t0229F612898D65B3CC646C40A32D93D8A33C1DFC,
@@ -75572,7 +75710,6 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstUQueryBuilder_1_t6828BA3E68052708C0E51F88744A863AF473B4A7_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstUQueryBuilder_1_t6828BA3E68052708C0E51F88744A863AF473B4A7_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
-	RuntimeInvoker_InstValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
@@ -75585,11 +75722,14 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
+	RuntimeInvoker_InstValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_3_t160BACC4E61B46EAF2A04171E8D78D2B7B18A826_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
+	RuntimeInvoker_InstValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
+	RuntimeInvoker_InstValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_InstVoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_KeyValuePair_2_tEB5CFC17B6D8F2A082613AF75FCB091A2A4EB826,
 	RuntimeInvoker_InstVoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ReadOnlySpan_1_tC416A5627E04F69CA2947A2A13F0A1DF096CABAC,
 	RuntimeInvoker_InstVoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A,
@@ -75813,7 +75953,6 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_UnmanagedRefCountedList_1_t8B02F7EA0267E2F24A9C139864512B7B0BBE81BC,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tAC09A94984283F831036E5D9BFBAECBCBACE53AA,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242,
-	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t973F7AB0EF5DD3619E518A966941F10D8098F52D,
@@ -75828,6 +75967,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tFDE11C0699A1153E4950FD16F50D1802C3A289BB,
+	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_3_tB23B45F9E9227572F9FF734386CB10327FCACBCF,
@@ -75839,6 +75979,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_3_t35635C5723D86442D27F016747CEB94E7F2F8C6D,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_3_tE0F73B81BF653315CC1CF7A9E3E8E51FC342CF97,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_4_t7FFAD8AC3CF2E081D35824214CADB9CE827B1728,
+	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_ValueTuple_5_t558B9F95CA55DE5694FC58A3BEAE441BF728FB57,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_Vector_1_t4FB40153F5AFF7BFDFB20E1BCB98343E42252AD2,
 	RuntimeInvoker_InstByte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -76461,7 +76602,6 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_TimingData_t34EB470E0DBA11A81771B37FE248222F8768264C,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tAC09A94984283F831036E5D9BFBAECBCBACE53AA,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tC8CCAE1DDAC0B3D7328B4402277A92A81F4D9242,
-	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t973F7AB0EF5DD3619E518A966941F10D8098F52D,
@@ -76476,6 +76616,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tFDE11C0699A1153E4950FD16F50D1802C3A289BB,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_tB2B4A6F7BA47410A81C1F437664576C6CD86D4C8,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_tB23B45F9E9227572F9FF734386CB10327FCACBCF,
@@ -76487,6 +76628,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t35635C5723D86442D27F016747CEB94E7F2F8C6D,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_tE0F73B81BF653315CC1CF7A9E3E8E51FC342CF97,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_t7FFAD8AC3CF2E081D35824214CADB9CE827B1728,
+	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_5_t558B9F95CA55DE5694FC58A3BEAE441BF728FB57,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ATGMeshInfo_t92E7F6713ADB43FC6EB49CEEC1DF4FAFC5C78A9E,
@@ -77328,7 +77470,6 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_TimingData_t34EB470E0DBA11A81771B37FE248222F8768264C,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_UQueryState_1_t62CA2841B4A1205A8554F7E9D2A3FBFB0F92B192,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_UnmanagedRefCountedList_1_t8B02F7EA0267E2F24A9C139864512B7B0BBE81BC,
-	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t930E4C918FE0A1A685E645600DBE511BCB8D602D,
@@ -77337,9 +77478,11 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t3D83F06DAFCDEAE1BE46C5BB5C91215033CE4F92,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A,
+	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_3_t160BACC4E61B46EAF2A04171E8D78D2B7B18A826,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4,
+	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_ATGMeshInfo_t92E7F6713ADB43FC6EB49CEEC1DF4FAFC5C78A9E,
 	RuntimeInvoker_InstVoid_t4861ACF8F4594C3437BB48B6E56783494B843915_Alloc_t78312CFE58F38082281E80E297AE6176BD2BD8AE,
@@ -77889,14 +78032,15 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstEnumerator_t7C1888E7670B0BB598477ED601D368B0296B745F,
 	RuntimeInvoker_InstEnumerator_tABFB270AC141E565FB4A2352299030FB92BB1B58,
 	RuntimeInvoker_InstEnumerator_tBC542700822D291E0D2BABBE7814E42A93ED5EAE,
-	RuntimeInvoker_InstEnumerator_t23047EBEE67ED8281B26116D707249B496DD26D1,
 	RuntimeInvoker_InstEnumerator_tB64FAFECB46D00E34CC7676DA85806A55961E26E,
 	RuntimeInvoker_InstEnumerator_t1EDD97E4638A8D6E1CE50C5872B9D0924198E7DC,
 	RuntimeInvoker_InstEnumerator_tB73C3E1F2C0780E692885359839B95E44B66B604,
 	RuntimeInvoker_InstEnumerator_tE552E4B9A903EC8C8676AF7F8F1B42407A615707,
 	RuntimeInvoker_InstEnumerator_t466EFF42AEF709262F3F4FE63CCE5B170BB6212D,
+	RuntimeInvoker_InstEnumerator_t1CF6B3A7BF35CBC5F34C0DBDE6DD568C3CB76522,
 	RuntimeInvoker_InstEnumerator_tC8B87E820DA0B9E97586272173953E0484ABA570,
 	RuntimeInvoker_InstEnumerator_t9100557FBA19CF3E6AD634DE6177F7F51AE6A12B,
+	RuntimeInvoker_InstEnumerator_t11171F1B80CDBE5A3C830F517D2C15C6AF8FC89F,
 	RuntimeInvoker_InstEnumerator_t9088FC23F01997F1718A1C16C5317EA0D8788D64,
 	RuntimeInvoker_InstEnumerator_t7D47CEE5594385EF5CAFF555A27EF450272A8210,
 	RuntimeInvoker_InstEnumerator_tCC5ED1F73E39E7B14964CBE64F0318FB042AB70D,
@@ -78567,7 +78711,6 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstUQueryBuilder_1_t6828BA3E68052708C0E51F88744A863AF473B4A7,
 	RuntimeInvoker_InstUQueryState_1_t62CA2841B4A1205A8554F7E9D2A3FBFB0F92B192,
 	RuntimeInvoker_InstValueTuple_2_tAC09A94984283F831036E5D9BFBAECBCBACE53AA,
-	RuntimeInvoker_InstValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F,
 	RuntimeInvoker_InstValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7,
 	RuntimeInvoker_InstValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69,
 	RuntimeInvoker_InstValueTuple_2_t574B6BCEAD8D42DD3951CB8E7AE7E3687B044600,
@@ -78579,9 +78722,11 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_InstValueTuple_2_t39D3C47C367E6E15C2069C4BABB75D0079755C43,
 	RuntimeInvoker_InstValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A,
 	RuntimeInvoker_InstValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A,
+	RuntimeInvoker_InstValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A,
 	RuntimeInvoker_InstValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE,
 	RuntimeInvoker_InstValueTuple_3_t160BACC4E61B46EAF2A04171E8D78D2B7B18A826,
 	RuntimeInvoker_InstValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4,
+	RuntimeInvoker_InstValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA,
 	RuntimeInvoker_InstVoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_InstATGMeshInfo_t92E7F6713ADB43FC6EB49CEEC1DF4FAFC5C78A9E,
 	RuntimeInvoker_InstAngle_t0229F612898D65B3CC646C40A32D93D8A33C1DFC,
@@ -79309,6 +79454,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
+	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -79595,6 +79741,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_2_t0A96E043A7E5674155FA717C6511EDFFDF318BFE_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_3_t082BBE6EEA5644021C2B34E882901856A6CF8BD4_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
+	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_ValueTuple_4_tEB4D408C61C74F3B7A4A3D3A25E32010E0CF40EA_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticInt32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
@@ -80109,6 +80256,7 @@ const InvokerMethod g_Il2CppInvokerPointers[8761] =
 	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965,
 	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C_Int32_t680FF22E76F6EFAD4375103CBBFFA0421349384C,
 	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_VoidU2A_t104EAEFBD2D237A8C29618913DA9B4D99355E965_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C,
+	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Byte_t94D9231AC217BE4D2E004C4CD32DF6D099EA41A3,
 	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Single_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C,
 	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2_Vector3_t24C512C7B96BBABAD472002D0BA2BDA40A5A80B2,
 	RuntimeInvoker_StaticSingle_t4530F2FF86FCB0DC29F35385CA1BD21BE294761C_float2_t3398D7209CB6D09FEA5C49AC55070C5E7BE0B2A5_float2_t3398D7209CB6D09FEA5C49AC55070C5E7BE0B2A5_float2_t3398D7209CB6D09FEA5C49AC55070C5E7BE0B2A5,

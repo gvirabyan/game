@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		00000000008063A1000160D3 /* UnityRuntime.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7B079BAA2E828D2B00C8A203 /* UnityRuntime.framework */; };
+		01CC48259AB712BDC6FF081D /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 6B6143D49FA9D6255B84E876 /* GoogleService-Info.plist */; };
 		02E266F5EC37F510C1FC96A8 /* iPhone_Sensors.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E962712F03732960A8B8D33 /* iPhone_Sensors.h */; };
 		03D511E658AE17A360EACBE2 /* LifeCycleListener.mm in Sources */ = {isa = PBXBuildFile; fileRef = 797A8B83CAB5D0BA14B0C94C /* LifeCycleListener.mm */; };
 		07BB80F4EACC2BC1ACE05752 /* RegisterFeatures.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 46631CE85DA24538DC1E6004 /* RegisterFeatures.cpp */; };
@@ -36,6 +37,7 @@
 		2C0F25EF94A9B1555F35239C /* CoreVideo.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F06E837EECF2C94AEABF609 /* CoreVideo.framework */; };
 		2D27A3C509C41E8D011BB001 /* Preprocessor.h in Headers */ = {isa = PBXBuildFile; fileRef = 1B0B93DC80B72DB664D4D993 /* Preprocessor.h */; };
 		312CAFE0B6278ACFC9401E60 /* IUnityLog.h in Headers */ = {isa = PBXBuildFile; fileRef = AA93362B56FDCFCA217EED8B /* IUnityLog.h */; };
+		330B4F9D9F7C96F25DF8575C /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 6B6143D49FA9D6255B84E876 /* GoogleService-Info.plist */; };
 		353E4DE24EFFA19F0F66A391 /* Keyboard.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8946AA76789F416D5680C4B8 /* Keyboard.mm */; };
 		357180060E5469BF6A10B21E /* CrashReporter.h in Headers */ = {isa = PBXBuildFile; fileRef = 103D886E07E927CE6460F9B4 /* CrashReporter.h */; };
 		3584B4CAFE79C954A66D17F7 /* UnityAppController.mm in Sources */ = {isa = PBXBuildFile; fileRef = 6FDDB04096EB4901EABB264F /* UnityAppController.mm */; };
@@ -46,7 +48,6 @@
 		4206105962EED44BFA4F9BD3 /* OrientationSupport.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4BCDE89198A4FD69E85C6A52 /* OrientationSupport.mm */; };
 		428065AA39DE674203710CCE /* GADTMediumTemplateView.xib in Resources */ = {isa = PBXBuildFile; fileRef = B477B1D6B1E914F0D75C0910 /* GADTMediumTemplateView.xib */; };
 		443730AA2B4ED688E8818488 /* OrientationSupport.h in Headers */ = {isa = PBXBuildFile; fileRef = 5D0E35CAADD8155085A01C93 /* OrientationSupport.h */; };
-		44EF4E1C84E3112B33C26508 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 880E4704865055B6CF630BBD /* FirebaseCore */; };
 		465A60CC6D272037004F5B90 /* LifeCycleListener.h in Headers */ = {isa = PBXBuildFile; fileRef = 56B2C85ECAA415E3EE6D28C2 /* LifeCycleListener.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		475B26F38A3A652C6174529D /* IUnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 679ACDCF6D14CA6FE6F81479 /* IUnityInterface.h */; };
 		4A4BE9532DDD3BA9A064B13C /* UnityAppController.h in Headers */ = {isa = PBXBuildFile; fileRef = 7F83B23D496299923A2010A3 /* UnityAppController.h */; settings = {ATTRIBUTES = (Public, ); }; };
@@ -71,7 +72,6 @@
 		5F7F88DF4BFAD6727306ACA5 /* ActivityIndicator.mm in Sources */ = {isa = PBXBuildFile; fileRef = 2F4D1090A0C7074B4878ECB7 /* ActivityIndicator.mm */; };
 		63ACF7178776C648B96974EB /* baselib.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 7CD8D832DF5E49F3229DE515 /* baselib.a */; };
 		6412DCBAA9529A01D381C747 /* Filesystem.mm in Sources */ = {isa = PBXBuildFile; fileRef = F5B58EA838E650B8EF348294 /* Filesystem.mm */; };
-		66884AECB2B3656DAAE26361 /* Dummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2FD411E8684A0DBEFBEF091 /* Dummy.swift */; };
 		67A617E5FFD67C6B9FBA0A15 /* MetalHelper.mm in Sources */ = {isa = PBXBuildFile; fileRef = 49265D736859235BFB6D1FF6 /* MetalHelper.mm */; };
 		69ED3E404F037B21557B6831 /* VideoPlayer.h in Headers */ = {isa = PBXBuildFile; fileRef = 18C5DFDBA7DBE2E98847911A /* VideoPlayer.h */; };
 		6B61720A8E04F94583982270 /* UnityViewControllerBase+tvOS.h in Headers */ = {isa = PBXBuildFile; fileRef = 43835334F8F7D3225E515DE9 /* UnityViewControllerBase+tvOS.h */; };
@@ -82,7 +82,6 @@
 		707AF48FB127A96E75BBBD38 /* UnityView+tvOS.mm in Sources */ = {isa = PBXBuildFile; fileRef = 1F22295C787F3B56F475CE0D /* UnityView+tvOS.mm */; };
 		75D613554FE45929CB85740D /* Keyboard.h in Headers */ = {isa = PBXBuildFile; fileRef = 34C543234E59154390162261 /* Keyboard.h */; };
 		77C0894FC16BA5631139FC8F /* StoreReview.m in Sources */ = {isa = PBXBuildFile; fileRef = 344F2C6BDED1BC5D75C5916F /* StoreReview.m */; };
-		77EA4E888E572A1CA690DAE9 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 140F4628823AA994D5CA0EE5 /* GoogleService-Info.plist */; };
 		78B59F8C2DA390FBAEA51160 /* UnityFramework.h in Headers */ = {isa = PBXBuildFile; fileRef = D53B5BD2EFDCE044275DF0AF /* UnityFramework.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7AFB3C9D357B37F076090706 /* KeyboardViews+iOS+Glass.h in Headers */ = {isa = PBXBuildFile; fileRef = D70E25AB46FCE27185ABF561 /* KeyboardViews+iOS+Glass.h */; };
 		7B37BCD52E8EB3E300EBD088 /* UnityRuntime.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 7B079BAA2E828D2B00C8A203 /* UnityRuntime.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -109,12 +108,12 @@
 		A0289E65B28D0F1FCE1AAE9C /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 60C87A34237BDAAD4758D5B4 /* AVFoundation.framework */; };
 		A2DA744A04AAF5E04726BB28 /* UnityAppController+UnityInterface.h in Headers */ = {isa = PBXBuildFile; fileRef = 107ED7BB920065C4558EECC2 /* UnityAppController+UnityInterface.h */; };
 		A46C606255400EDDA9662E62 /* unity-plugin-library.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93C17CBDE3641F6FBF31B90F /* unity-plugin-library.xcframework */; };
-		A4C04055B2B0D79BDC3A2FB9 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 140F4628823AA994D5CA0EE5 /* GoogleService-Info.plist */; };
 		A5C000FC7C551667F37C1347 /* CoreText.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5201A6004A8A0023F5541676 /* CoreText.framework */; };
 		A7DB3A6F75E10B1E35E6ED05 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1D30AB110D05D00D00671497 /* Foundation.framework */; };
 		ABDDC050A0AE51C5BEEC1AD4 /* Vector3.h in Headers */ = {isa = PBXBuildFile; fileRef = 6AF8AA0F87DF629F3B65CCB8 /* Vector3.h */; };
 		AC59092CA77C69D6ED97B183 /* AppDelegateListener.h in Headers */ = {isa = PBXBuildFile; fileRef = 5201A0F3E84F5492ABC002BC /* AppDelegateListener.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		AC6B94F04710CA18194BE4B6 /* OnDemandResources.mm in Sources */ = {isa = PBXBuildFile; fileRef = DCB9B0D9A6CEA2857C0AA9FA /* OnDemandResources.mm */; };
+		ACC149A1A12E88B0520A3C62 /* Dummy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B92745738EDA9617B4D72D29 /* Dummy.swift */; };
 		B3378F132D4F14AC39E1572C /* KeyboardViews+iOS.mm in Sources */ = {isa = PBXBuildFile; fileRef = 17D886580AB94F1740F47388 /* KeyboardViews+iOS.mm */; };
 		B37DE0B08E88F1C42C102846 /* main.mm in Sources */ = {isa = PBXBuildFile; fileRef = 4B50E73877FB889638FD57FF /* main.mm */; };
 		B4803D92C92548EDBE937189 /* AVKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 81A0CFE2BB95B47C721D5218 /* AVKit.framework */; };
@@ -122,9 +121,9 @@
 		B6C20D8652B32A943B56F398 /* CameraCapture.mm in Sources */ = {isa = PBXBuildFile; fileRef = 237330A852A65798BE3F7B6E /* CameraCapture.mm */; };
 		B6DF2AB2F411B97D18E98694 /* UnityAppController+Thermal.h in Headers */ = {isa = PBXBuildFile; fileRef = 4998A8F554370CCDF9FFB13F /* UnityAppController+Thermal.h */; };
 		BD503F317DEBDC547A7CDC20 /* UnityAppController+Rendering.h in Headers */ = {isa = PBXBuildFile; fileRef = FE25FE39E021CF2F05F90E16 /* UnityAppController+Rendering.h */; };
+		BECA47B98C0F6F147496610B /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5EC44BE9A856614A5CB5C619 /* FirebaseCore */; };
 		BEE3E21D322649C83B0DD4DC /* LaunchScreen-iPhone.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 5A3A1B4C3FB1FC90023B942E /* LaunchScreen-iPhone.storyboard */; };
 		C0671771499E231DA39A83DC /* ActivityIndicator.h in Headers */ = {isa = PBXBuildFile; fileRef = C6E41A615C77AED3B12229C7 /* ActivityIndicator.h */; };
-		C1C34B00A4D5EAFFE7F88644 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = BCC14337A55B99D18D024173 /* FirebaseAnalytics */; };
 		C4F9412800536E5FC7E60A8B /* UnityViewControllerBase.h in Headers */ = {isa = PBXBuildFile; fileRef = 5A5160A8AB3A713614C790CC /* UnityViewControllerBase.h */; };
 		C506727DF0DCE0E36990992E /* IUnityProfiler.h in Headers */ = {isa = PBXBuildFile; fileRef = 2103592E40FE1855C4231BB9 /* IUnityProfiler.h */; };
 		C851415369B54BE0C7AC77C9 /* libFirebaseCppAnalytics.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 663B5303D9D8D9AB6F97D3C7 /* libFirebaseCppAnalytics.xcframework */; };
@@ -154,6 +153,7 @@
 		F0EE32FE6C043C674F4B6682 /* CoreMedia.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BCCBE8BB53DF66DDE68F8E41 /* CoreMedia.framework */; };
 		F2455F4D34127D10A15EE554 /* DisplayManager.mm in Sources */ = {isa = PBXBuildFile; fileRef = ECC976B319C3C569FF99B79B /* DisplayManager.mm */; };
 		F26BA4D3F0494ADD864CA647 /* RedefinePlatforms.h in Headers */ = {isa = PBXBuildFile; fileRef = 2CDDACF862CBDBB19C78C383 /* RedefinePlatforms.h */; settings = {ATTRIBUTES = (Public, ); }; };
+		F58847C580F354CDE5B8C83A /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A7BB49EDBDF221DE0FABF907 /* FirebaseAnalytics */; };
 		F59664096BFBA1197DABE754 /* UnityViewControllerBase+visionOS.mm in Sources */ = {isa = PBXBuildFile; fileRef = C630E281FE91663440031491 /* UnityViewControllerBase+visionOS.mm */; };
 		F5C03E9DD3BF40D8EC0F4404 /* LaunchScreen-iPhonePortrait.png in Resources */ = {isa = PBXBuildFile; fileRef = 681AA63C19788ACA381FB8C1 /* LaunchScreen-iPhonePortrait.png */; };
 		FC9704D69DE282DECE7B3BE2 /* UnityView+tvOS.h in Headers */ = {isa = PBXBuildFile; fileRef = 7DBCE3A2DDA6DA90B04BF8ED /* UnityView+tvOS.h */; };
@@ -252,7 +252,6 @@
 		11856605578FD8270FB7624A /* Generics__10.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__10.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__10.cpp; sourceTree = SOURCE_ROOT; };
 		11B9AAF50D2FF0268143B264 /* UnityEngine.BurstModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.BurstModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.BurstModule.cpp; sourceTree = SOURCE_ROOT; };
 		13D52F001D38A56FB76E88A5 /* UnityEngine.UIElementsModule__17.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIElementsModule__17.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UIElementsModule__17.cpp; sourceTree = SOURCE_ROOT; };
-		140F4628823AA994D5CA0EE5 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = SOURCE_ROOT; };
 		144481ABCCC0803449B7F050 /* GoogleMobileAds.Ump_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = GoogleMobileAds.Ump_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/GoogleMobileAds.Ump_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		154796C8467A749EB506AC98 /* UnityTrampolineConfigure.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = UnityTrampolineConfigure.h; path = Classes/UnityTrampolineConfigure.h; sourceTree = SOURCE_ROOT; };
 		15A19AFEA90DC0B5F336605F /* UnityEngine.UIElementsModule__7.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIElementsModule__7.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UIElementsModule__7.cpp; sourceTree = SOURCE_ROOT; };
@@ -405,6 +404,7 @@
 		6ACBE790647C380298DD6CF0 /* UnityEngine.UIElementsModule__13.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIElementsModule__13.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UIElementsModule__13.cpp; sourceTree = SOURCE_ROOT; };
 		6AE0E14846116F5012ED220F /* Corehold__1.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Corehold__1.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Corehold__1.cpp; sourceTree = SOURCE_ROOT; };
 		6AF8AA0F87DF629F3B65CCB8 /* Vector3.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Vector3.h; path = Classes/Vector3.h; sourceTree = SOURCE_ROOT; };
+		6B6143D49FA9D6255B84E876 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = SOURCE_ROOT; };
 		6BED2FDDD9A6A84C09DCE287 /* UnityEngine.ContentLoadModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.ContentLoadModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.ContentLoadModule.cpp; sourceTree = SOURCE_ROOT; };
 		6C27159912D87628ECCE5205 /* Generics__34.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__34.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__34.cpp; sourceTree = SOURCE_ROOT; };
 		6D100D31A5258D5757D1271A /* UnityEngine.UIElementsModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.UIElementsModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.UIElementsModule.cpp; sourceTree = SOURCE_ROOT; };
@@ -529,6 +529,7 @@
 		B656B188EE082EE9ACD22391 /* Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Prefix.pch; path = Classes/Prefix.pch; sourceTree = SOURCE_ROOT; };
 		B662E7588FD9F79EDCF63D17 /* Il2CppCCalculateFieldValues.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Il2CppCCalculateFieldValues.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Il2CppCCalculateFieldValues.cpp; sourceTree = SOURCE_ROOT; };
 		B8A2B55813D1826E10024CCF /* GenericMethods__15.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = GenericMethods__15.cpp; path = Il2CppOutputProject/Source/il2cppOutput/GenericMethods__15.cpp; sourceTree = SOURCE_ROOT; };
+		B92745738EDA9617B4D72D29 /* Dummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dummy.swift; sourceTree = SOURCE_ROOT; };
 		B9A1D40057435376AC961B25 /* Generics__33.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__33.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__33.cpp; sourceTree = SOURCE_ROOT; };
 		BACB02562BB677C13883BFDE /* UnityAppController+Rendering.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = "UnityAppController+Rendering.mm"; path = "Classes/UnityAppController+Rendering.mm"; sourceTree = SOURCE_ROOT; };
 		BB36EE442773C18BA750DC92 /* RegisterFeatures.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = RegisterFeatures.h; path = Libraries/RegisterFeatures.h; sourceTree = SOURCE_ROOT; };
@@ -592,7 +593,6 @@
 		E1A98D94E71DCDFE2209064D /* Logging.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = Logging.h; path = Classes/Unity/Logging.h; sourceTree = SOURCE_ROOT; };
 		E210C8485269E264ACD26249 /* DeviceSettings.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = DeviceSettings.mm; path = Classes/Unity/DeviceSettings.mm; sourceTree = SOURCE_ROOT; };
 		E28E0AD14FECA0BE6084E4CE /* UnityEngine.TilemapModule.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = UnityEngine.TilemapModule.cpp; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.TilemapModule.cpp; sourceTree = SOURCE_ROOT; };
-		E2FD411E8684A0DBEFBEF091 /* Dummy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Dummy.swift; sourceTree = SOURCE_ROOT; };
 		E33ECA1CB8CAF0C496E0196E /* Generics__70.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = Generics__70.cpp; path = Il2CppOutputProject/Source/il2cppOutput/Generics__70.cpp; sourceTree = SOURCE_ROOT; };
 		E518660204D9E27F74306195 /* UnityEngine.TextCoreFontEngineModule_CodeGen.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = UnityEngine.TextCoreFontEngineModule_CodeGen.c; path = Il2CppOutputProject/Source/il2cppOutput/UnityEngine.TextCoreFontEngineModule_CodeGen.c; sourceTree = SOURCE_ROOT; };
 		E63E22A2D76ACB6254C3A017 /* mscorlib__13.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mscorlib__13.cpp; path = Il2CppOutputProject/Source/il2cppOutput/mscorlib__13.cpp; sourceTree = SOURCE_ROOT; };
@@ -671,8 +671,8 @@
 				7F4E05AB2717219200A2CBE4 /* libGameAssembly.a in Frameworks */,
 				9D0A618B21BFE7F30094DC33 /* libiconv.2.tbd in Frameworks */,
 				C851415369B54BE0C7AC77C9 /* libFirebaseCppAnalytics.xcframework in Frameworks */,
-				A46C606255400EDDA9662E62 /* unity-plugin-library.xcframework in Frameworks */,
 				E1A37D25040A7A9A53FDC21E /* libFirebaseCppApp.xcframework in Frameworks */,
+				A46C606255400EDDA9662E62 /* unity-plugin-library.xcframework in Frameworks */,
 				63ACF7178776C648B96974EB /* baselib.a in Frameworks */,
 				EF06911226D7DA7F580D2014 /* AudioToolbox.framework in Frameworks */,
 				A0289E65B28D0F1FCE1AAE9C /* AVFoundation.framework in Frameworks */,
@@ -690,8 +690,8 @@
 				59AFA8F6DB1E25099CCAFB89 /* SystemConfiguration.framework in Frameworks */,
 				D7C2D97F0F5BA8BF5205A09C /* UIKit.framework in Frameworks */,
 				574A8D1BFDF4103B13A6538A /* GameController.framework in Frameworks */,
-				44EF4E1C84E3112B33C26508 /* FirebaseCore in Frameworks */,
-				C1C34B00A4D5EAFFE7F88644 /* FirebaseAnalytics in Frameworks */,
+				BECA47B98C0F6F147496610B /* FirebaseCore in Frameworks */,
+				F58847C580F354CDE5B8C83A /* FirebaseAnalytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -781,8 +781,8 @@
 				5A3A1B4C3FB1FC90023B942E /* LaunchScreen-iPhone.storyboard */,
 				1E24B93E9D27D99850693BAF /* LaunchScreen-iPhoneLandscape.png */,
 				681AA63C19788ACA381FB8C1 /* LaunchScreen-iPhonePortrait.png */,
-				140F4628823AA994D5CA0EE5 /* GoogleService-Info.plist */,
-				E2FD411E8684A0DBEFBEF091 /* Dummy.swift */,
+				6B6143D49FA9D6255B84E876 /* GoogleService-Info.plist */,
+				B92745738EDA9617B4D72D29 /* Dummy.swift */,
 			);
 			name = CustomTemplate;
 			sourceTree = "<group>";
@@ -1574,8 +1574,8 @@
 			);
 			name = UnityFramework;
 			packageProductDependencies = (
-				880E4704865055B6CF630BBD /* FirebaseCore */,
-				BCC14337A55B99D18D024173 /* FirebaseAnalytics */,
+				5EC44BE9A856614A5CB5C619 /* FirebaseCore */,
+				A7BB49EDBDF221DE0FABF907 /* FirebaseAnalytics */,
 			);
 			productName = UnityFramework;
 			productReference = 9D25AB9D213FB47800354C27 /* UnityFramework.framework */;
@@ -1625,7 +1625,7 @@
 			);
 			mainGroup = 29B97314FDCFA39411CA2CEA /* CustomTemplate */;
 			packageReferences = (
-				44DC4889BEFB048A3E1AD6E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				093E44339FFEFFF5A808ED04 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			projectDirPath = "";
 			projectRoot = "";
@@ -1648,7 +1648,7 @@
 				BEE3E21D322649C83B0DD4DC /* LaunchScreen-iPhone.storyboard in Resources */,
 				F5C03E9DD3BF40D8EC0F4404 /* LaunchScreen-iPhonePortrait.png in Resources */,
 				415674EFD2EC187355BC05B1 /* LaunchScreen-iPhoneLandscape.png in Resources */,
-				A4C04055B2B0D79BDC3A2FB9 /* GoogleService-Info.plist in Resources */,
+				01CC48259AB712BDC6FF081D /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1664,10 +1664,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				93978A6C3A957D7FCF6DB63E /* GADTSmallTemplateView.xib in Resources */,
 				428065AA39DE674203710CCE /* GADTMediumTemplateView.xib in Resources */,
+				93978A6C3A957D7FCF6DB63E /* GADTSmallTemplateView.xib in Resources */,
 				91C1EB5F348833EAD02A7E9A /* PrivacyInfo.xcprivacy in Resources */,
-				77EA4E888E572A1CA690DAE9 /* GoogleService-Info.plist in Resources */,
+				330B4F9D9F7C96F25DF8575C /* GoogleService-Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1760,7 +1760,7 @@
 				6D5FD894F4D5925CBBE6F4E9 /* UnityInternalInterface.mm in Sources */,
 				6F8A8CC81C6BB172A8523107 /* VideoPlayer.mm in Sources */,
 				07BB80F4EACC2BC1ACE05752 /* RegisterFeatures.cpp in Sources */,
-				66884AECB2B3656DAAE26361 /* Dummy.swift in Sources */,
+				ACC149A1A12E88B0520A3C62 /* Dummy.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1910,8 +1910,8 @@
 					"$(DEVELOPER_FRAMEWORKS_DIR)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Unity-iPhone Tests/Unity-iPhone Tests-Prefix.pch";
@@ -1960,8 +1960,8 @@
 					"$(DEVELOPER_FRAMEWORKS_DIR)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_OPTIMIZATION_LEVEL = 0;
@@ -2102,8 +2102,8 @@
 					"$(DEVELOPER_FRAMEWORKS_DIR)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Unity-iPhone Tests/Unity-iPhone Tests-Prefix.pch";
@@ -2236,8 +2236,8 @@
 					"$(DEVELOPER_FRAMEWORKS_DIR)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = "Unity-iPhone Tests/Unity-iPhone Tests-Prefix.pch";
@@ -2426,8 +2426,8 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_ENABLE_CPP_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -2512,8 +2512,8 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_ENABLE_CPP_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -2600,8 +2600,8 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_ENABLE_CPP_EXCEPTIONS = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
@@ -2687,8 +2687,8 @@
 					"$(inherited)",
 					"$(PROJECT_DIR)/Frameworks",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.analytics/Plugins/iOS/Firebase",
-					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 					"$(PROJECT_DIR)/Frameworks/com.google.firebase.app/Plugins/iOS/Firebase",
+					"$(PROJECT_DIR)/Frameworks/com.google.ads.mobile/Plugins/iOS",
 				);
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_ENABLE_CPP_EXCEPTIONS = YES;
@@ -2898,7 +2898,7 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		44DC4889BEFB048A3E1AD6E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+		093E44339FFEFFF5A808ED04 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
 			requirement = {
@@ -2909,14 +2909,14 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		880E4704865055B6CF630BBD /* FirebaseCore */ = {
+		5EC44BE9A856614A5CB5C619 /* FirebaseCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 44DC4889BEFB048A3E1AD6E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			package = 093E44339FFEFFF5A808ED04 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseCore;
 		};
-		BCC14337A55B99D18D024173 /* FirebaseAnalytics */ = {
+		A7BB49EDBDF221DE0FABF907 /* FirebaseAnalytics */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 44DC4889BEFB048A3E1AD6E4 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			package = 093E44339FFEFFF5A808ED04 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAnalytics;
 		};
 /* End XCSwiftPackageProductDependency section */

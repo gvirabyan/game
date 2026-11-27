@@ -245,7 +245,6 @@ struct EmptyInternalEnumerator_1_t7EE4BF291DA6FC84566863A7151B45FD668C8D1D;
 struct EmptyInternalEnumerator_1_t8AA5AD0BBDDFD8C4469B3A2707FC1DA942441DE8;
 struct EmptyInternalEnumerator_1_tCC6EDFCA28BE86193AE075FFE8ECC3E37E604F23;
 struct EmptyInternalEnumerator_1_t88DC5357B36E817622D16B3306DDC7D3A4871B1D;
-struct EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60;
 struct EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB;
 struct EmptyInternalEnumerator_1_tE13B851CC7F6F24D68065791494215E2E0CDC3B1;
 struct EmptyInternalEnumerator_1_t82E5383E8ED17D1EAEE7A533EA18874DF84A055C;
@@ -254,6 +253,7 @@ struct EmptyInternalEnumerator_1_tCA12338F1B3C0B2488F8786B2E001E65ADA7BB55;
 struct EmptyInternalEnumerator_1_tCC649D07DCFB9E81E24AD5D5A2EE636EC4DC53D3;
 struct EmptyInternalEnumerator_1_tA1668F00D3240CFE6E896C2E6A93D58A6C2DAD2A;
 struct EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39;
+struct EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072;
 struct EmptyInternalEnumerator_1_t607720486C47065AFF0B11BB349CAC85DEBCE543;
 struct EqualityComparer_1_t8576A23859AAB111A218EAE239E10E5E9E2D66FC;
 struct EqualityComparer_1_t483FA2A5A974208961219D26E3DCCEBF150EF081;
@@ -305,7 +305,7 @@ struct KeyValuePair_2U5BU5D_t95A94889CB658E7B4C12C188D2EA1791F827BF83;
 struct KeyValuePair_2U5BU5D_tF1F761EC0CB0AFD6EF5855CFB759CE0DB86CD9DF;
 struct KeyValuePair_2U5BU5D_tDD909CBBA27364BF4D8142BCA07B295E307DAE54;
 struct SelectorWorkItemU5BU5D_tD4000858C14565D18EFA0D397ECB4A37841FDE06;
-struct ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608;
+struct ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E;
 struct ATGMeshInfoU5BU5D_tEA25ABAF8CAF15CC88901DD4F41D1CE7FF0BE05F;
 struct BatchCullingOutputDrawCommandsU5BU5D_t74BE7663EB19A8F858498AE303D905FBCCF54F80;
 struct BooleanU5BU5D_tD317D27C31DB892BE79FAE3AEBC0B3FFB73DE9B4;
@@ -522,7 +522,7 @@ struct KeyValuePair_2U5BU5D_t95A94889CB658E7B4C12C188D2EA1791F827BF83;
 struct KeyValuePair_2U5BU5D_tF1F761EC0CB0AFD6EF5855CFB759CE0DB86CD9DF;
 struct KeyValuePair_2U5BU5D_tDD909CBBA27364BF4D8142BCA07B295E307DAE54;
 struct SelectorWorkItemU5BU5D_tD4000858C14565D18EFA0D397ECB4A37841FDE06;
-struct ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608;
+struct ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E;
 struct ATGMeshInfoU5BU5D_tEA25ABAF8CAF15CC88901DD4F41D1CE7FF0BE05F;
 struct BatchCullingOutputDrawCommandsU5BU5D_t74BE7663EB19A8F858498AE303D905FBCCF54F80;
 struct BoundsU5BU5D_t45563ED55B62FA0536E8117454C56C0CFA5B25F5;
@@ -710,7 +710,7 @@ struct EmptyArray_1_t2F24CF6B13CDDAA8B0F0764FD24AFE6483C69336  : public RuntimeO
 struct EmptyArray_1_t0542F0EB5C43D54C8F4ADCAB1E94F18AEA151867  : public RuntimeObject
 {
 };
-struct EmptyArray_1_t74A134D3BE03F3B095C1014A2EF2706C4827AFF3  : public RuntimeObject
+struct EmptyArray_1_tE6C82F96C03E2F230E5692F2EF637F501B3BEE15  : public RuntimeObject
 {
 };
 struct EmptyArray_1_t910BE047C1A6E9E334831BFBF9773D3C3852ED95  : public RuntimeObject
@@ -1634,9 +1634,6 @@ struct EmptyInternalEnumerator_1_tCC6EDFCA28BE86193AE075FFE8ECC3E37E604F23  : pu
 struct EmptyInternalEnumerator_1_t88DC5357B36E817622D16B3306DDC7D3A4871B1D  : public RuntimeObject
 {
 };
-struct EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60  : public RuntimeObject
-{
-};
 struct EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB  : public RuntimeObject
 {
 };
@@ -1659,6 +1656,9 @@ struct EmptyInternalEnumerator_1_tA1668F00D3240CFE6E896C2E6A93D58A6C2DAD2A  : pu
 {
 };
 struct EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39  : public RuntimeObject
+{
+};
+struct EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072  : public RuntimeObject
 {
 };
 struct EqualityComparer_1_t8576A23859AAB111A218EAE239E10E5E9E2D66FC  : public RuntimeObject
@@ -2436,11 +2436,6 @@ struct TimingData_tD2FECFA5EA822E554DAEECC066CC21746B57EA70
 	bool ___isStarted;
 	float ___delay;
 };
-struct ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F 
-{
-	bool ___Item1;
-	Il2CppSharedGenericObject* ___Item2;
-};
 struct ValueTuple_2_t0249A48D0DEF819E523EFDD9D28D581BCAC50EA8 
 {
 	uint32_t ___Item1;
@@ -2455,6 +2450,11 @@ struct ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A
 {
 	Il2CppSharedGenericObject* ___Item1;
 	int32_t ___Item2;
+};
+struct ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A 
+{
+	int32_t ___Item1;
+	Il2CppSharedGenericObject* ___Item2;
 };
 struct AuthoringIdPath_t0F382E1C54088C760032BC63CC2B5DC9EFCB29FF 
 {
@@ -6269,9 +6269,9 @@ struct EmptyArray_1_t0542F0EB5C43D54C8F4ADCAB1E94F18AEA151867_StaticFields
 {
 	SelectorWorkItemU5BU5D_tD4000858C14565D18EFA0D397ECB4A37841FDE06* ___Value;
 };
-struct EmptyArray_1_t74A134D3BE03F3B095C1014A2EF2706C4827AFF3_StaticFields
+struct EmptyArray_1_tE6C82F96C03E2F230E5692F2EF637F501B3BEE15_StaticFields
 {
-	ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608* ___Value;
+	ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E* ___Value;
 };
 struct EmptyArray_1_t910BE047C1A6E9E334831BFBF9773D3C3852ED95_StaticFields
 {
@@ -7501,10 +7501,6 @@ struct EmptyInternalEnumerator_1_t88DC5357B36E817622D16B3306DDC7D3A4871B1D_Stati
 {
 	EmptyInternalEnumerator_1_t88DC5357B36E817622D16B3306DDC7D3A4871B1D* ___Value;
 };
-struct EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60_StaticFields
-{
-	EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* ___Value;
-};
 struct EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB_StaticFields
 {
 	EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB* ___Value;
@@ -7536,6 +7532,10 @@ struct EmptyInternalEnumerator_1_tA1668F00D3240CFE6E896C2E6A93D58A6C2DAD2A_Stati
 struct EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39_StaticFields
 {
 	EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39* ___Value;
+};
+struct EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072_StaticFields
+{
+	EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* ___Value;
 };
 struct EqualityComparer_1_t8576A23859AAB111A218EAE239E10E5E9E2D66FC_StaticFields
 {
@@ -8250,35 +8250,35 @@ struct SelectorWorkItemU5BU5D_tD4000858C14565D18EFA0D397ECB4A37841FDE06  : publi
 		m_Items[index] = value;
 	}
 };
-struct ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608  : public RuntimeArray
+struct ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E  : public RuntimeArray
 {
-	ALIGN_FIELD (8) ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F m_Items[1];
+	ALIGN_FIELD (8) ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A m_Items[1];
 
-	inline ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F GetAt(il2cpp_array_size_t index) const
+	inline ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A GetAt(il2cpp_array_size_t index) const
 	{
 		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
 		return m_Items[index];
 	}
-	inline ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F* GetAddressAt(il2cpp_array_size_t index)
+	inline ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A* GetAddressAt(il2cpp_array_size_t index)
 	{
 		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
 		return m_Items + index;
 	}
-	inline void SetAt(il2cpp_array_size_t index, ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F value)
+	inline void SetAt(il2cpp_array_size_t index, ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A value)
 	{
 		IL2CPP_ARRAY_BOUNDS_CHECK(index, (uint32_t)(this)->max_length);
 		m_Items[index] = value;
 		Il2CppCodeGenWriteBarrier((void**)&((m_Items + index)->___Item2), (void*)NULL);
 	}
-	inline ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F GetAtUnchecked(il2cpp_array_size_t index) const
+	inline ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A GetAtUnchecked(il2cpp_array_size_t index) const
 	{
 		return m_Items[index];
 	}
-	inline ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F* GetAddressAtUnchecked(il2cpp_array_size_t index)
+	inline ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A* GetAddressAtUnchecked(il2cpp_array_size_t index)
 	{
 		return m_Items + index;
 	}
-	inline void SetAtUnchecked(il2cpp_array_size_t index, ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F value)
+	inline void SetAtUnchecked(il2cpp_array_size_t index, ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A value)
 	{
 		m_Items[index] = value;
 		Il2CppCodeGenWriteBarrier((void**)&((m_Items + index)->___Item2), (void*)NULL);
@@ -12291,7 +12291,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TimingData_t70F8D4FF0A51972717A1ED53525241240
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TimingData_t0F88AE7B3D3525F39CAAED92C1983CCCF4961B92 EmptyInternalEnumerator_1_get_Current_m7D2C7772815F52C46FD66B39F07E5FA4D25C663F (EmptyInternalEnumerator_1_t8AA5AD0BBDDFD8C4469B3A2707FC1DA942441DE8* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TimingData_tD402D38A47B4E24DECDDD6B9725E579AD10131F3 EmptyInternalEnumerator_1_get_Current_m997B7DF0475C6D64BA6390D0592C0D7FF8528648 (EmptyInternalEnumerator_1_tCC6EDFCA28BE86193AE075FFE8ECC3E37E604F23* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR TimingData_tD2FECFA5EA822E554DAEECC066CC21746B57EA70 EmptyInternalEnumerator_1_get_Current_m4CD44159B17FCDDECC4EBA0F9D49C44FF2E68956_gshared (EmptyInternalEnumerator_1_t88DC5357B36E817622D16B3306DDC7D3A4871B1D* __this, const RuntimeMethod* method) ;
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F EmptyInternalEnumerator_1_get_Current_mCD599764645DCF56F08F07E73AFAC2701DE89F54_gshared (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 EmptyInternalEnumerator_1_get_Current_m5B37505DB51C6F9AFF3FF3E1919CDFD7BB58DD37 (EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t7375CFEC1EC69579A1347F5B8F27AAC1470A6D69 EmptyInternalEnumerator_1_get_Current_mC13469739592A51484362CC045970DC076385376_gshared (EmptyInternalEnumerator_1_tE13B851CC7F6F24D68065791494215E2E0CDC3B1* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t930E4C918FE0A1A685E645600DBE511BCB8D602D EmptyInternalEnumerator_1_get_Current_mD4B8F8011610E2EC3C1B154AA3A4A3D6594760DE (EmptyInternalEnumerator_1_t82E5383E8ED17D1EAEE7A533EA18874DF84A055C* __this, const RuntimeMethod* method) ;
@@ -12300,6 +12299,7 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t61AE334D47F66032762F0306E10B854
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t3D83F06DAFCDEAE1BE46C5BB5C91215033CE4F92 EmptyInternalEnumerator_1_get_Current_m694DB5EBBEFFBF03A052C76BBE86E29A859B04B5_gshared (EmptyInternalEnumerator_1_tCC649D07DCFB9E81E24AD5D5A2EE636EC4DC53D3* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_tCDFD7D7B4290217F286D3AC91BDF7C2A74C8636A EmptyInternalEnumerator_1_get_Current_m5022EAAA8D0DA025A771F2A0AF93BD9EE67696D9_gshared (EmptyInternalEnumerator_1_tA1668F00D3240CFE6E896C2E6A93D58A6C2DAD2A* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A EmptyInternalEnumerator_1_get_Current_m7D7046EB0DF30901E08B6B662A8FC25102473306_gshared (EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39* __this, const RuntimeMethod* method) ;
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A EmptyInternalEnumerator_1_get_Current_m96FC485B71D2B850CFB8D057C8DEEC181EFFC9BE_gshared (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* __this, const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_tC917CEC1FB17ACA5B9D31EB19EFCA85BA47F45F1* EqualityComparer_1_CreateComparer_m6D99876F3A0CC92388F04FA521AFA20EDAF66D25 (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_t483FA2A5A974208961219D26E3DCCEBF150EF081* EqualityComparer_1_CreateComparer_m9D6667E20D4FCBB62E2725016FE2FC32442FE530_gshared (const RuntimeMethod* method) ;
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_tD07CBC58F821582B79CB59B10264DC683DE3EE5C* EqualityComparer_1_CreateComparer_m623688232473A6055EEF64837BC23D990D8623F6 (const RuntimeMethod* method) ;
@@ -13814,14 +13814,6 @@ inline void EmptyInternalEnumerator_1__ctor_mB8DDAF88B54C81AF93481BE1F56D066EE6E
 {
 	((  void (*) (EmptyInternalEnumerator_1_t88DC5357B36E817622D16B3306DDC7D3A4871B1D*, const RuntimeMethod*))EmptyInternalEnumerator_1__ctor_m36C19AF2BF3867E4F6ADB8E795E1F04C29519FB8_fshared)(__this, method);
 }
-inline ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F EmptyInternalEnumerator_1_get_Current_mCD599764645DCF56F08F07E73AFAC2701DE89F54 (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* __this, const RuntimeMethod* method)
-{
-	return ((  ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F (*) (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60*, const RuntimeMethod*))EmptyInternalEnumerator_1_get_Current_mCD599764645DCF56F08F07E73AFAC2701DE89F54_gshared)(__this, method);
-}
-inline void EmptyInternalEnumerator_1__ctor_m66665253A992B18590258602A26343BE5C4314C0 (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* __this, const RuntimeMethod* method)
-{
-	((  void (*) (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60*, const RuntimeMethod*))EmptyInternalEnumerator_1__ctor_m36C19AF2BF3867E4F6ADB8E795E1F04C29519FB8_fshared)(__this, method);
-}
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 EmptyInternalEnumerator_1_get_Current_m5B37505DB51C6F9AFF3FF3E1919CDFD7BB58DD37 (EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB* __this, const RuntimeMethod* method) ;
 inline void EmptyInternalEnumerator_1__ctor_m3C5B47FE07EF365DFF3A50D169DA5E31FEF57280 (EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB* __this, const RuntimeMethod* method)
 {
@@ -13873,6 +13865,14 @@ inline ValueTuple_2_t24B04C868EB44FD9AE1FE6B403964C5697775C8A EmptyInternalEnume
 inline void EmptyInternalEnumerator_1__ctor_m6CCB28B8C83385868427012788C8A8A7E1F03C10 (EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39* __this, const RuntimeMethod* method)
 {
 	((  void (*) (EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39*, const RuntimeMethod*))EmptyInternalEnumerator_1__ctor_m36C19AF2BF3867E4F6ADB8E795E1F04C29519FB8_fshared)(__this, method);
+}
+inline ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A EmptyInternalEnumerator_1_get_Current_m96FC485B71D2B850CFB8D057C8DEEC181EFFC9BE (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* __this, const RuntimeMethod* method)
+{
+	return ((  ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A (*) (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072*, const RuntimeMethod*))EmptyInternalEnumerator_1_get_Current_m96FC485B71D2B850CFB8D057C8DEEC181EFFC9BE_gshared)(__this, method);
+}
+inline void EmptyInternalEnumerator_1__ctor_m62989F9CB8B55456F09F52D5DB08A8C4A1BCA8C0 (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* __this, const RuntimeMethod* method)
+{
+	((  void (*) (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072*, const RuntimeMethod*))EmptyInternalEnumerator_1__ctor_m36C19AF2BF3867E4F6ADB8E795E1F04C29519FB8_fshared)(__this, method);
 }
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR EqualityComparer_1_tC917CEC1FB17ACA5B9D31EB19EFCA85BA47F45F1* EqualityComparer_1_CreateComparer_m6D99876F3A0CC92388F04FA521AFA20EDAF66D25 (const RuntimeMethod* method) ;
 inline EqualityComparer_1_t483FA2A5A974208961219D26E3DCCEBF150EF081* EqualityComparer_1_CreateComparer_m9D6667E20D4FCBB62E2725016FE2FC32442FE530 (const RuntimeMethod* method)
@@ -24434,13 +24434,13 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyArray_1__cctor_m6C68B6E9DB14DE2EF7C
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyArray_1__cctor_mE31842496BDCDA7AEF629EF6D9A7230473FC214B_gshared (const RuntimeMethod* method) 
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyArray_1__cctor_m8C2E16180F41A36533A47E6B8466A42AD9FF9CEB_gshared (const RuntimeMethod* method) 
 {
 	CHECKED_LOCAL(classRgctxInit);
 	{
-		ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608* L_0 = (ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608*)(ValueTuple_2U5BU5D_t1FF9CB05DBF99798A728208CB44B4480441B8608*)SZArrayNew(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 0), (uint32_t)0);
-		((EmptyArray_1_t74A134D3BE03F3B095C1014A2EF2706C4827AFF3_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 1)))->___Value = L_0;
-		Il2CppCodeGenWriteBarrier((void**)(&((EmptyArray_1_t74A134D3BE03F3B095C1014A2EF2706C4827AFF3_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 1)))->___Value), (void*)L_0);
+		ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E* L_0 = (ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E*)(ValueTuple_2U5BU5D_t1FD8FAA93501FC119B38DB381247D0357A2C818E*)SZArrayNew(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 0), (uint32_t)0);
+		((EmptyArray_1_tE6C82F96C03E2F230E5692F2EF637F501B3BEE15_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 1)))->___Value = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((EmptyArray_1_tE6C82F96C03E2F230E5692F2EF637F501B3BEE15_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 1)))->___Value), (void*)L_0);
 		return;
 	}
 }
@@ -33827,43 +33827,6 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyInternalEnumerator_1__cctor_m1077D4
 #pragma clang diagnostic ignored "-Winvalid-offsetof"
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F EmptyInternalEnumerator_1_get_Current_mCD599764645DCF56F08F07E73AFAC2701DE89F54_gshared (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* __this, const RuntimeMethod* method) 
-{
-	{
-		InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB* L_0 = (InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB_il2cpp_TypeInfo_var)));
-		InvalidOperationException__ctor_mE4CB6F4712AB6D99A2358FBAE2E052B3EE976162(L_0, ((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral7E7A07FECA0FF43839D67A9F7828EE56182CC9F6)), NULL);
-		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, method);
-	}
-}
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* EmptyInternalEnumerator_1_System_Collections_IEnumerator_get_Current_mEC178B2C4D7B2DEBEDBE3E697E1A6DE34CEC9CA3_gshared (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* __this, const RuntimeMethod* method) 
-{
-	{
-		ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F L_0;
-		L_0 = EmptyInternalEnumerator_1_get_Current_mCD599764645DCF56F08F07E73AFAC2701DE89F54(__this, il2cpp_rgctx_method(il2cpp_codegen_method_rgctx(method), 1));
-		ValueTuple_2_tA1F57D1BF4EF05B528C30090544203C0BD92787F L_1 = L_0;
-		RuntimeObject* L_2 = Box(il2cpp_rgctx_data(il2cpp_codegen_method_rgctx(method), 0), &L_1);
-		return L_2;
-	}
-}
-IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyInternalEnumerator_1__cctor_m2AAD0EB5F666ECEDCDAD68F8F7ED847FEAA5AE4A_gshared (const RuntimeMethod* method) 
-{
-	CHECKED_LOCAL(classRgctxInit);
-	{
-		EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60* L_0 = (EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60*)il2cpp_codegen_object_new(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2));
-		EmptyInternalEnumerator_1__ctor_m66665253A992B18590258602A26343BE5C4314C0(L_0, NULL);
-		((EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2)))->___Value = L_0;
-		Il2CppCodeGenWriteBarrier((void**)(&((EmptyInternalEnumerator_1_t060CEF6A689A57AAA6B8CB439C63D0554E467E60_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2)))->___Value), (void*)L_0);
-		return;
-	}
-}
-#ifdef __clang__
-#pragma clang diagnostic pop
-#endif
-#ifdef __clang__
-#pragma clang diagnostic push
-#pragma clang diagnostic ignored "-Winvalid-offsetof"
-#pragma clang diagnostic ignored "-Wunused-variable"
-#endif
 IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_t2213E297C2566AA4A7DCFBBE72C1DD9A274C79F7 EmptyInternalEnumerator_1_get_Current_m5B37505DB51C6F9AFF3FF3E1919CDFD7BB58DD37 (EmptyInternalEnumerator_1_t2AAA4A95EFE02E7098AF3A36F0D48C0E6AC57CFB* __this, const RuntimeMethod* method) 
 {
 	{
@@ -34149,6 +34112,43 @@ IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyInternalEnumerator_1__cctor_mB0D6BA
 		EmptyInternalEnumerator_1__ctor_m6CCB28B8C83385868427012788C8A8A7E1F03C10(L_0, NULL);
 		((EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2)))->___Value = L_0;
 		Il2CppCodeGenWriteBarrier((void**)(&((EmptyInternalEnumerator_1_t778A5BC8D03B29AC551CCC07ECAE5391155D4E39_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2)))->___Value), (void*)L_0);
+		return;
+	}
+}
+#ifdef __clang__
+#pragma clang diagnostic pop
+#endif
+#ifdef __clang__
+#pragma clang diagnostic push
+#pragma clang diagnostic ignored "-Winvalid-offsetof"
+#pragma clang diagnostic ignored "-Wunused-variable"
+#endif
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A EmptyInternalEnumerator_1_get_Current_m96FC485B71D2B850CFB8D057C8DEEC181EFFC9BE_gshared (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* __this, const RuntimeMethod* method) 
+{
+	{
+		InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB* L_0 = (InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB*)il2cpp_codegen_object_new(((RuntimeClass*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&InvalidOperationException_t5DDE4D49B7405FAAB1E4576F4715A42A3FAD4BAB_il2cpp_TypeInfo_var)));
+		InvalidOperationException__ctor_mE4CB6F4712AB6D99A2358FBAE2E052B3EE976162(L_0, ((String_t*)il2cpp_codegen_initialize_runtime_metadata_inline((uintptr_t*)&_stringLiteral7E7A07FECA0FF43839D67A9F7828EE56182CC9F6)), NULL);
+		IL2CPP_RAISE_MANAGED_EXCEPTION(L_0, method);
+	}
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR RuntimeObject* EmptyInternalEnumerator_1_System_Collections_IEnumerator_get_Current_m9BDFC9B390C518513408CCC846DD569D27590D5F_gshared (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* __this, const RuntimeMethod* method) 
+{
+	{
+		ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A L_0;
+		L_0 = EmptyInternalEnumerator_1_get_Current_m96FC485B71D2B850CFB8D057C8DEEC181EFFC9BE(__this, il2cpp_rgctx_method(il2cpp_codegen_method_rgctx(method), 1));
+		ValueTuple_2_tF26D33EF5DDC05CC71093ABD6C984D70452A7C5A L_1 = L_0;
+		RuntimeObject* L_2 = Box(il2cpp_rgctx_data(il2cpp_codegen_method_rgctx(method), 0), &L_1);
+		return L_2;
+	}
+}
+IL2CPP_EXTERN_C IL2CPP_METHOD_ATTR void EmptyInternalEnumerator_1__cctor_m6092BEB9A05F3E83C2375EE1685C28C15B79FEDB_gshared (const RuntimeMethod* method) 
+{
+	CHECKED_LOCAL(classRgctxInit);
+	{
+		EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072* L_0 = (EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072*)il2cpp_codegen_object_new(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2));
+		EmptyInternalEnumerator_1__ctor_m62989F9CB8B55456F09F52D5DB08A8C4A1BCA8C0(L_0, NULL);
+		((EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2)))->___Value = L_0;
+		Il2CppCodeGenWriteBarrier((void**)(&((EmptyInternalEnumerator_1_t9048801DE3C97198E80973F5B4C0894D9F02F072_StaticFields*)il2cpp_codegen_static_fields_for(il2cpp_rgctx_data(CHECKED_LOCAL_INIT_PARAM(classRgctxInit,(il2cpp_codegen_method_rgctx(method)),il2cpp_codegen_initialized_method_rgctx,(method)), 2)))->___Value), (void*)L_0);
 		return;
 	}
 }

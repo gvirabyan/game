@@ -2010,9 +2010,17 @@ void RegisterAllStrippedInternalCalls()
 
 	//Start Registrations for type : UnityEngine.LineRenderer
 
+		//System.Void UnityEngine.LineRenderer::SetPosition_Injected(System.IntPtr,System.Int32,UnityEngine.Vector3&)
+		void Register_UnityEngine_LineRenderer_SetPosition_Injected();
+		Register_UnityEngine_LineRenderer_SetPosition_Injected();
+
 		//System.Void UnityEngine.LineRenderer::SetPositions_Injected(System.IntPtr,UnityEngine.Bindings.ManagedSpanWrapper&)
 		void Register_UnityEngine_LineRenderer_SetPositions_Injected();
 		Register_UnityEngine_LineRenderer_SetPositions_Injected();
+
+		//System.Void UnityEngine.LineRenderer::set_alignment_Injected(System.IntPtr,UnityEngine.LineAlignment)
+		void Register_UnityEngine_LineRenderer_set_alignment_Injected();
+		Register_UnityEngine_LineRenderer_set_alignment_Injected();
 
 		//System.Void UnityEngine.LineRenderer::set_endColor_Injected(System.IntPtr,UnityEngine.Color&)
 		void Register_UnityEngine_LineRenderer_set_endColor_Injected();
