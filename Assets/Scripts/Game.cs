@@ -17,6 +17,8 @@ namespace Corehold
         const int EffectPrewarm = 260;
         const int BoltPrewarm = 32;
         const int RipplePrewarm = 48;
+        const int LinkPrewarm = 24;
+        const float LinkWidth = 0.2f, LinkHeight = 0.16f, SparkSpeed = 0.9f, LinkFormTime = 0.8f, LinkRing = 1.25f;
         const float TurretTurnSpeed = 540f;
         const float EnemyTurnSpeed = 360f;
         const float HitRadius = 0.12f;
@@ -70,11 +72,13 @@ namespace Corehold
         public int EnemyCount => enemies.Active.Count;
         public float Zoom { get => zoom; set => zoom = Mathf.Clamp(value, 1f, MaxZoom); }
         public int ProjectileCount => projectiles.Active.Count;
-        public int PoolGrowth => enemies.Created + projectiles.Created + effects.Created + bolts.Created + ripples.Created;
+        public int PoolGrowth => enemies.Created + projectiles.Created + effects.Created + bolts.Created + ripples.Created + links.Created;
         public bool CanStartNextWave => State == GameState.Playing && !Spawning && WavesStarted < WaveCount;
 
         public event Action StateChanged;
         public event Action SelectionChanged;
+        public event Action<Link> LinkFormed;
+        public IReadOnlyList<Link> Links => links.Active;
 
         Camera cam;
         Vector3 camHome;
@@ -95,6 +99,9 @@ namespace Corehold
         Pool<Effect> effects;
         Pool<Bolt> bolts;
         Pool<Ripple> ripples;
+        Pool<Link> links;
+        readonly List<(float distance, int i, int j, LinkConfig config)> linkCandidates = new List<(float, int, int, LinkConfig)>();
+        readonly List<int> oldLinkKeys = new List<int>();
         SpriteRenderer rangeDecal, padMarker;
         float selectionTime;
         readonly List<Enemy> chainHits = new List<Enemy>();
@@ -219,6 +226,7 @@ namespace Corehold
             effects.ReleaseAll();
             bolts.ReleaseAll();
             ripples.ReleaseAll();
+            links.ReleaseAll();
             spots.Clear();
             if (levelRoot != null) Destroy(levelRoot.gameObject);
             levelRoot = null;
@@ -608,6 +616,24 @@ namespace Corehold
         }
 
         static bool CanHit(TowerConfig t, Enemy e) => e.type.air ? t.hitsAir : t.hitsGround;
+        static bool CanHit(Tower t, Enemy e) => e.type.air ? t.type.hitsAir || t.linkAir : t.type.hitsGround;
+
+        // A tower's hit: link effects (shatter, ignite, chill) first, then the damage. True when the enemy died.
+        bool Hit(Tower t, Enemy e, float damage, bool flash = true)
+        {
+            if (t.shatter > 0f) damage = Formulas.Shatter(damage, t.shatter, e.slowTime > 0f);
+            if (t.ignite > 0f)
+            {
+                e.burnDps = Mathf.Max(e.burnTime > 0f ? e.burnDps : 0f, t.ignite);
+                e.burnTime = Mathf.Max(e.burnTime, Balance.links.igniteTime);
+            }
+            if (t.chill > 0f)
+            {
+                e.slow = Mathf.Max(e.slowTime > 0f ? e.slow : 0f, t.chill);
+                e.slowTime = Mathf.Max(e.slowTime, Balance.links.chillTime);
+            }
+            return Damage(e, damage, flash);
+        }
 
         // ---------------- Selection ----------------
 
@@ -616,7 +642,7 @@ namespace Corehold
             Selected = spot;
             if (spot != null)
             {
-                if (spot.tower != null) ShowRange(spot.position, Formulas.TowerRange(spot.tower.type, spot.tower.level));
+                if (spot.tower != null) ShowRange(spot.position, Formulas.TowerRange(spot.tower, spot.tower.level));
                 else ShowPadMarker(spot.position);
             }
             else ShowRange(Vector2.zero, 0f);
@@ -659,7 +685,7 @@ namespace Corehold
             if (rangeDecal.enabled && Selected?.tower != null)
             {
                 rangeDecal.transform.localRotation = Quaternion.Euler(90f, 0f, selectionTime * 12f);
-                float r = Formulas.TowerRange(Selected.tower.type, Selected.tower.level) * 2f * pop;
+                float r = Formulas.TowerRange(Selected.tower, Selected.tower.level) * 2f * pop;
                 rangeDecal.transform.localScale = new Vector3(r, r, 1f);
             }
             if (padMarker.enabled)
@@ -717,6 +743,7 @@ namespace Corehold
             }
 
             spot.tower = tower;
+            RebuildLinks();
             Flash(spot.position, 0.4f, 1.4f, Art.Palette.Accent);
             Smoke(spot.position, 0.1f, 4, 0.8f);
             Sfx.Play(Sounds.Build, 0.8f);
@@ -757,8 +784,134 @@ namespace Corehold
             Destroy(spot.tower.root);
             Sfx.Play(Sounds.Sell, 0.7f, 0f, 0f);
             spot.tower = null;
+            RebuildLinks();
             Select(spot);
             return true;
+        }
+
+        // ---------------- Links ----------------
+
+        // Pairs nearby towers into links: closest pairs first, each tower in at most maxPerTower links.
+        // Runs only when a tower is built or sold.
+        void RebuildLinks()
+        {
+            var cfg = Balance.links;
+            oldLinkKeys.Clear();
+            foreach (var l in links.Active) oldLinkKeys.Add(LinkKey(l.a.index, l.b.index, l.config));
+            links.ReleaseAll();
+            foreach (var s in spots) s.tower?.ClearLinks();
+            if (cfg == null) return;
+
+            linkCandidates.Clear();
+            float r2 = cfg.range * cfg.range;
+            for (int i = 0; i < spots.Count; i++)
+            {
+                if (spots[i].tower == null) continue;
+                for (int j = i + 1; j < spots.Count; j++)
+                {
+                    if (spots[j].tower == null) continue;
+                    float d2 = (spots[i].position - spots[j].position).sqrMagnitude;
+                    if (d2 > r2) continue;
+                    var combo = cfg.Find(spots[i].tower.type.id, spots[j].tower.type.id);
+                    if (combo != null) linkCandidates.Add((d2, i, j, combo));
+                }
+            }
+            linkCandidates.Sort((x, y) => x.distance.CompareTo(y.distance));
+
+            foreach (var (_, i, j, combo) in linkCandidates)
+            {
+                Tower ta = spots[i].tower, tb = spots[j].tower;
+                if (ta.links.Count >= cfg.maxPerTower || tb.links.Count >= cfg.maxPerTower) continue;
+                var link = links.Get();
+                link.config = combo;
+                link.a = spots[i];
+                link.b = spots[j];
+                link.color = Art.Hex(combo.color);
+                link.phase = 0f;
+                bool isNew = !oldLinkKeys.Contains(LinkKey(i, j, combo));
+                link.formed = isNew ? 1f : 0f;
+                ApplyLink(ta, link);
+                ApplyLink(tb, link);
+                var from = View.World(spots[i].position, LinkHeight);
+                var to = View.World(spots[j].position, LinkHeight);
+                link.line.SetPosition(0, from);
+                link.line.SetPosition(1, to);
+                link.under.SetPosition(0, from - Vector3.up * 0.01f);
+                link.under.SetPosition(1, to - Vector3.up * 0.01f);
+                link.ringA.transform.localPosition = View.World(spots[i].position, 0.14f);
+                link.ringB.transform.localPosition = View.World(spots[j].position, 0.14f);
+                if (isNew)
+                {
+                    SpawnBolt(View.World(spots[i].position, 0.7f), View.World(spots[j].position, 0.7f), link.color, 0.35f, 0.09f, true);
+                    Flash(spots[i].position, 0.5f, 1.2f, link.color);
+                    Flash(spots[j].position, 0.5f, 1.2f, link.color);
+                    Sfx.Play(Sounds.Zap, 0.6f, 0f, 0f);
+                    LinkFormed?.Invoke(link);
+                }
+            }
+        }
+
+        static int LinkKey(int i, int j, LinkConfig c) => (i * 64 + j) * 64 + (c.id.GetHashCode() & 63);
+
+        static void ApplyLink(Tower t, Link link)
+        {
+            var c = link.config;
+            t.links.Add(link);
+            t.linkDamage += c.damage;
+            t.linkRate += c.rate;
+            t.linkRange += c.range;
+            t.ignite = Mathf.Max(t.ignite, c.ignite);
+            t.shatter += c.shatter;
+            t.chill = Mathf.Max(t.chill, c.chill);
+            t.linkChain += c.chain;
+            t.linkAir |= c.hitsAir;
+        }
+
+        // The link a tower of this kind would form if built on this pad (for the build panel), or null.
+        public LinkConfig PreviewLink(BuildSpot spot, string towerId)
+        {
+            var cfg = Balance.links;
+            if (cfg == null || spot == null) return null;
+            LinkConfig best = null;
+            float bestD2 = cfg.range * cfg.range;
+            foreach (var s in spots)
+            {
+                if (s == spot || s.tower == null || s.tower.links.Count >= cfg.maxPerTower) continue;
+                float d2 = (s.position - spot.position).sqrMagnitude;
+                if (d2 > bestD2) continue;
+                var combo = cfg.Find(towerId, s.tower.type.id);
+                if (combo == null) continue;
+                best = combo;
+                bestD2 = d2;
+            }
+            return best;
+        }
+
+        // Cables pulse softly; a spark runs back and forth along each one.
+        void UpdateLinks(float dt)
+        {
+            var list = links.Active;
+            for (int i = 0; i < list.Count; i++)
+            {
+                var l = list[i];
+                l.phase += dt * SparkSpeed;
+                if (l.formed > 0f) l.formed = Mathf.Max(0f, l.formed - dt / LinkFormTime);
+                float k = Mathf.PingPong(l.phase, 1f);
+                k = k * k * (3f - 2f * k);
+                l.spark.position = View.World(Vector2.Lerp(l.a.position, l.b.position, k), 0.3f);
+                float glow = 0.82f + 0.18f * Mathf.Sin(l.phase * 5f) + 0.45f * l.formed;
+                var c = l.color;
+                c.a = Mathf.Clamp01(glow);
+                l.line.startColor = l.line.endColor = c;
+                l.line.widthMultiplier = LinkWidth * (1f + 1.2f * l.formed);
+                l.under.widthMultiplier = LinkWidth * 1.9f;
+                c.a = Mathf.Clamp01(0.5f + 0.2f * Mathf.Sin(l.phase * 5f) + 0.5f * l.formed);
+                l.ringA.color = l.ringB.color = c;
+                float ring = LinkRing * (1f + 0.04f * Mathf.Sin(l.phase * 4f) + 0.5f * l.formed);
+                l.ringA.transform.localScale = l.ringB.transform.localScale = new Vector3(ring, ring, 1f);
+                l.sparkRenderer.color = l.color;
+                l.spark.localScale = Vector3.one * (0.45f + 0.1f * Mathf.Sin(l.phase * 9f) + 0.6f * l.formed);
+            }
         }
 
         // ---------------- Towers ----------------
@@ -771,7 +924,7 @@ namespace Corehold
                 if (t == null) continue;
                 var pos = spots[s].position;
                 var type = t.type;
-                float range = Formulas.TowerRange(type, t.level);
+                float range = Formulas.TowerRange(t, t.level);
 
                 t.cooldown -= dt;
                 if (t.bounce > 0f)
@@ -794,7 +947,7 @@ namespace Corehold
                     if (t.cooldown <= 0f && AnyInRange(type, pos, range))
                     {
                         Pulse(t, pos, range);
-                        t.cooldown = 1f / Formulas.TowerFireRate(type, t.level);
+                        t.cooldown = 1f / Formulas.TowerFireRate(t, t.level);
                     }
                     else if (t.cooldown < 0f) t.cooldown = 0f;
                     continue;
@@ -802,7 +955,7 @@ namespace Corehold
 
                 if (!IsValidTarget(t, pos, range))
                 {
-                    t.target = FindTarget(type, pos, range);
+                    t.target = FindTarget(t, pos, range);
                     t.targetGeneration = t.target != null ? t.target.generation : 0;
                 }
                 if (t.target == null)
@@ -818,7 +971,7 @@ namespace Corehold
                 t.angle = Mathf.MoveTowardsAngle(t.angle, want, TurretTurnSpeed * dt);
                 t.turret.localRotation = View.Yaw(t.angle);
 
-                float interval = 1f / Formulas.TowerFireRate(type, t.level);
+                float interval = 1f / Formulas.TowerFireRate(t, t.level);
                 for (int shots = 0; t.cooldown <= 0f && shots < 4; shots++)
                 {
                     if (t.target.generation != t.targetGeneration) break;
@@ -840,8 +993,9 @@ namespace Corehold
         }
 
         // Default: the enemy furthest along the path (closest to the base). "strongest": most health left.
-        Enemy FindTarget(TowerConfig type, Vector2 pos, float range)
+        Enemy FindTarget(Tower t, Vector2 pos, float range)
         {
+            var type = t.type;
             float r2 = range * range, min2 = type.minRange * type.minRange;
             bool strongest = type.target == "strongest";
             Enemy best = null;
@@ -849,7 +1003,7 @@ namespace Corehold
             for (int i = 0; i < list.Count; i++)
             {
                 var e = list[i];
-                if (!CanHit(type, e)) continue;
+                if (!CanHit(t, e)) continue;
                 float d2 = (e.position - pos).sqrMagnitude;
                 if (d2 > r2 || d2 < min2) continue;
                 if (best == null || (strongest ? e.health > best.health : e.distance > best.distance)) best = e;
@@ -881,7 +1035,7 @@ namespace Corehold
             p.arc = type.projectile == "mortar";
             p.source = t;
             t.recoil = 1f;
-            p.damage = Formulas.TowerDamage(type, t.level);
+            p.damage = Formulas.TowerDamage(t, t.level);
             p.target = target;
             p.targetGeneration = target.generation;
             p.aim = target.position;
@@ -919,8 +1073,8 @@ namespace Corehold
         void Chain(Tower t, Vector2 pos, Enemy first)
         {
             var type = t.type;
-            float damage = Formulas.TowerDamage(type, t.level);
-            int jumps = Formulas.ChainTargets(type, t.level);
+            float damage = Formulas.TowerDamage(t, t.level);
+            int jumps = Formulas.ChainTargets(t);
             chainHits.Clear();
             var from = View.World(pos, 0.95f);
             var current = first;
@@ -933,7 +1087,7 @@ namespace Corehold
                 from = to;
                 var hit = current;
                 current = NearestUnhit(type, hit.position, type.chainRange);
-                Damage(hit, damage * (n == 0 ? 1f : 0.75f));
+                Hit(t, hit, damage * (n == 0 ? 1f : 0.75f));
             }
             Sfx.Play(Sounds.Zap, 0.45f, 0.08f);
         }
@@ -962,23 +1116,23 @@ namespace Corehold
             SpawnEffect(muzzle, MuzzleHeight, 0.08f, MuzzleColor, 0.6f, 0.2f);
             SpawnEffect(target.position, target.height + 0.3f, 0.12f, SparkColor, 0.5f, 0.2f);
             Sfx.Play(Sounds.Sniper, 0.5f, 0.05f);
-            Damage(target, Formulas.TowerDamage(t.type, t.level));
+            Hit(t, target, Formulas.TowerDamage(t, t.level));
         }
 
         // Cryo: damages and slows everything in reach, with an expanding frost ring.
         void Pulse(Tower t, Vector2 pos, float range)
         {
             var type = t.type;
-            float damage = Formulas.TowerDamage(type, t.level), slow = Formulas.Slow(type, t.level);
+            float damage = Formulas.TowerDamage(t, t.level), slow = Formulas.Slow(type, t.level);
             float r2 = range * range;
             var list = enemies.Active;
             for (int i = list.Count - 1; i >= 0; i--)
             {
                 var e = list[i];
-                if (!CanHit(type, e) || (e.position - pos).sqrMagnitude > r2) continue;
+                if (!CanHit(t, e) || (e.position - pos).sqrMagnitude > r2) continue;
                 e.slow = Mathf.Max(e.slowTime > 0f ? e.slow : 0f, slow);
                 e.slowTime = type.slowTime;
-                Damage(e, damage, false);
+                Hit(t, e, damage, false);
             }
             SpawnRipple(pos, range, IceColor);
             Sfx.Play(Sounds.Freeze, 0.35f, 0.15f);
@@ -1050,13 +1204,13 @@ namespace Corehold
                 for (int i = list.Count - 1; i >= 0; i--)
                 {
                     var e = list[i];
-                    if (!CanHit(type, e) || (e.position - at).sqrMagnitude > r2) continue;
+                    if (!CanHit(source, e) || (e.position - at).sqrMagnitude > r2) continue;
                     if (flame)
                     {
                         e.burnDps = Mathf.Max(e.burnTime > 0f ? e.burnDps : 0f, burn);
                         e.burnTime = type.burnTime;
                     }
-                    Damage(e, damage, !flame);
+                    Hit(source, e, damage, !flame);
                 }
                 if (flame) SpawnEffect(at, 0.3f, 0.3f, FlameColor, 0.4f, type.splash * 2f);
                 else Explosion(at, 0.2f, type.splash);
@@ -1069,7 +1223,7 @@ namespace Corehold
                 SpawnEffect(at, height, 0.08f, SparkColor, 0.35f, 0.15f);
                 Sfx.Play(Sounds.Hit, 0.18f, 0.06f, 0.15f);
             }
-            Damage(target, damage);
+            Hit(source, target, damage);
         }
 
         // ---------------- Effects ----------------
@@ -1235,6 +1389,7 @@ namespace Corehold
             UpdateTowers(dt);
             UpdateProjectiles(dt);
             UpdateEffects(dt);
+            UpdateLinks(Time.unscaledDeltaTime);
             UpdateSelection(Time.unscaledDeltaTime);
             UpdateCamera(Time.unscaledDeltaTime);
 
@@ -1451,6 +1606,48 @@ namespace Corehold
                 new Ripple { renderer = FlatSprite("Ripple", Art.Ring, Color.white, effectRoot) },
             (r, on) => r.renderer.gameObject.SetActive(on),
             r => r.activeIndex, (r, i) => r.activeIndex = i);
+
+            // Link cables lie flat on the ground between two pads.
+            links = new Pool<Link>(LinkPrewarm, () =>
+            {
+                var go = new GameObject("Link");
+                go.transform.SetParent(world, false);
+                go.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+                var line = go.AddComponent<LineRenderer>();
+                line.sharedMaterial = lineMaterial;
+                line.useWorldSpace = true;
+                line.alignment = LineAlignment.TransformZ;
+                line.positionCount = 2;
+                line.numCapVertices = 4;
+                line.widthMultiplier = LinkWidth;
+                line.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                line.receiveShadows = false;
+                line.sortingOrder = Layers.Range + 1;
+                var underGo = new GameObject("LinkShadow");
+                underGo.transform.SetParent(go.transform, false);
+                var under = underGo.AddComponent<LineRenderer>();
+                under.sharedMaterial = lineMaterial;
+                under.useWorldSpace = true;
+                under.alignment = LineAlignment.TransformZ;
+                under.positionCount = 2;
+                under.numCapVertices = 4;
+                under.startColor = under.endColor = new Color(0.05f, 0.07f, 0.1f, 0.4f);
+                under.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                under.receiveShadows = false;
+                under.sortingOrder = Layers.Range;
+                var spark = Billboard("Spark", Art.Glow, Color.white, Layers.Effect, effectRoot);
+                var ringA = FlatSprite("LinkRing", Art.Ring, Color.white, world);
+                var ringB = FlatSprite("LinkRing", Art.Ring, Color.white, world);
+                return new Link { line = line, under = under, spark = spark.transform, sparkRenderer = spark, ringA = ringA, ringB = ringB };
+            },
+            (l, on) =>
+            {
+                l.line.gameObject.SetActive(on);
+                l.spark.gameObject.SetActive(on);
+                l.ringA.gameObject.SetActive(on);
+                l.ringB.gameObject.SetActive(on);
+            },
+            l => l.activeIndex, (l, i) => l.activeIndex = i);
         }
     }
 }

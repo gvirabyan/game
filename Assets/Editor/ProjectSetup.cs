@@ -23,7 +23,7 @@ public static class ProjectSetup
     {
         PlayerSettings.companyName = "Virabyan";
         PlayerSettings.productName = DisplayName;
-        PlayerSettings.bundleVersion = "1.0.0"; // store version; build numbers come from BuildScript
+        PlayerSettings.bundleVersion = "1.1.0"; // store version; build numbers come from BuildScript
         PlayerSettings.Android.bundleVersionCode = 1;
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, BundleId);
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, BundleId);

@@ -85,6 +85,32 @@ namespace Corehold
         public GameObject[] pips;
         public Enemy target;
         public int targetGeneration;
+        // Link bonuses, recomputed whenever a tower is built or sold (Game.RebuildLinks).
+        public readonly List<Link> links = new List<Link>(2);
+        public float linkDamage, linkRate, linkRange, ignite, shatter, chill;
+        public int linkChain;
+        public bool linkAir;
+
+        public void ClearLinks()
+        {
+            links.Clear();
+            linkDamage = linkRate = linkRange = ignite = shatter = chill = 0f;
+            linkChain = 0;
+            linkAir = false;
+        }
+    }
+
+    // Two linked towers and the glowing cable between them.
+    public sealed class Link
+    {
+        public LinkConfig config;
+        public BuildSpot a, b;
+        public LineRenderer line, under;    // glowing cable over a dark shadow line for contrast on any ground
+        public Transform spark;
+        public SpriteRenderer sparkRenderer, ringA, ringB;   // coloured rings under both towers
+        public Color color;
+        public float phase, formed;     // formed: 1 right after the link appears, fades to 0
+        public int activeIndex;
     }
 
     public sealed class BuildSpot

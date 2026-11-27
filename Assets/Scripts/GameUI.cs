@@ -39,8 +39,18 @@ namespace Corehold
         readonly List<GameObject> buildLocks = new List<GameObject>();
         GameObject introPanel;
         Text introKind, introName, introInfo, toastText;
-        Image introIcon, introHeader;
-        readonly Queue<(bool enemy, string id)> introQueue = new Queue<(bool, string)>();
+        Image introIcon, introIcon2, introHeader;
+        enum IntroKind { Enemy, Tower, Link }
+        readonly Queue<(IntroKind kind, string id)> introQueue = new Queue<(IntroKind, string)>();
+        // Links: banner when one forms, badges on the build cards, a list in the tower panel.
+        Text linkBanner, towerLinks;
+        Image linkBannerBack;
+        float linkBannerTime;
+        const float LinkBannerTime = 2.6f;
+        readonly List<GameObject> buildLinkBadges = new List<GameObject>();
+        readonly List<Text> buildLinkNames = new List<Text>();
+        readonly List<Image> buildLinkBacks = new List<Image>();
+        readonly System.Text.StringBuilder linkText = new System.Text.StringBuilder();
         float toastTime;
         const float BarHeight = 236f, CardWidth = 250f;
         readonly List<Image[]> nodeStars = new List<Image[]>();
@@ -112,6 +122,7 @@ namespace Corehold
             if (game == null) return;
             game.StateChanged -= OnStateChanged;
             game.SelectionChanged -= Refresh;
+            game.LinkFormed -= OnLinkFormed;
         }
 
         void Build(Game g, Transform canvas)
@@ -144,6 +155,7 @@ namespace Corehold
 
             game.StateChanged += OnStateChanged;
             game.SelectionChanged += Refresh;
+            game.LinkFormed += OnLinkFormed;
             OnStateChanged();
         }
 
@@ -167,6 +179,56 @@ namespace Corehold
             UIFactory.Button(speedRt, UIFactory.CardColor, out speedLabel, "x1", 38).onClick.AddListener(ToggleSpeed);
 
             SoundButton(bar, "SoundButton", new Vector2(-Margin - 240, 0));
+
+            // "LINK: Crossfire  +25% fire rate" under the HUD row when two towers link up.
+            var banner = UIFactory.Box("LinkBanner", bar, new Vector2(0.5f, 0f), new Vector2(0, -24), new Vector2(1000, 84));
+            banner.pivot = new Vector2(0.5f, 1f);
+            linkBannerBack = UIFactory.Image(banner, ChipColor);
+            linkBannerBack.sprite = Art.Pill;
+            linkBanner = UIFactory.Text(UIFactory.Rect("Text", banner, Vector2.zero, Vector2.one, new Vector2(30, 0), new Vector2(-30, 0)),
+                "", 34, TextAnchor.MiddleCenter, UIFactory.TextMain, true);
+            linkBanner.supportRichText = true;
+            banner.gameObject.SetActive(false);
+        }
+
+        void OnLinkFormed(Link link)
+        {
+            var c = link.config;
+            linkBanner.text = $"<color=#{c.color}>{Loc.F("ui.link_formed", Loc.T("link." + c.id))}</color>   {LinkEffects(c)}";
+            linkBannerTime = LinkBannerTime;
+            linkBanner.transform.parent.gameObject.SetActive(true);
+        }
+
+        // "+25% fire rate, hits set enemies on fire" from a link's numbers.
+        static string LinkEffects(LinkConfig c)
+        {
+            var parts = new List<string>();
+            if (c.damage > 0f) parts.Add(Loc.F("link.fx.damage", Mathf.RoundToInt(c.damage * 100f)));
+            if (c.rate > 0f) parts.Add(Loc.F("link.fx.rate", Mathf.RoundToInt(c.rate * 100f)));
+            if (c.range > 0f) parts.Add(Loc.F("link.fx.range", Mathf.RoundToInt(c.range * 100f)));
+            if (c.shatter > 0f) parts.Add(Loc.F("link.fx.shatter", Mathf.RoundToInt(c.shatter * 100f)));
+            if (c.chain > 0) parts.Add(Loc.F("link.fx.chain", c.chain));
+            if (c.ignite > 0f) parts.Add(Loc.T("link.fx.ignite"));
+            if (c.chill > 0f) parts.Add(Loc.T("link.fx.chill"));
+            if (c.hitsAir) parts.Add(Loc.T("link.fx.air"));
+            return string.Join(", ", parts);
+        }
+
+        void UpdateLinkBanner()
+        {
+            if (linkBannerTime <= 0f) return;
+            linkBannerTime -= Time.unscaledDeltaTime;
+            float a = Mathf.Clamp01(linkBannerTime * 2.5f);
+            float pop = 1f + 0.15f * Mathf.Exp(-(LinkBannerTime - linkBannerTime) * 8f);
+            var rt = linkBanner.transform.parent;
+            rt.localScale = new Vector3(pop, pop, 1f);
+            linkBanner.color = new Color(1f, 1f, 1f, a);
+            linkBannerBack.color = new Color(ChipColor.r, ChipColor.g, ChipColor.b, ChipColor.a * a);
+            if (linkBannerTime <= 0f || game.State != GameState.Playing)
+            {
+                linkBannerTime = 0f;
+                rt.gameObject.SetActive(false);
+            }
         }
 
         // Toggles all audio; every sound button shows the same state.
@@ -312,6 +374,16 @@ namespace Corehold
                 buildCosts.Add(UIFactory.Text(UIFactory.Rect("Cost", price, Vector2.zero, Vector2.one, new Vector2(42, 0), new Vector2(-8, 0)),
                     type.cost.ToString(), 30, TextAnchor.MiddleCenter, Art.Palette.Gold, true));
 
+                // Shown when this tower would link with a neighbour of the selected pad.
+                var badge = UIFactory.Box("LinkBadge", card, new Vector2(0.5f, 1), new Vector2(0, -4), new Vector2(CardWidth - 16, 38));
+                badge.pivot = new Vector2(0.5f, 1f);
+                var badgeBack = UIFactory.Image(badge, Color.white);
+                badgeBack.sprite = Art.Pill;
+                buildLinkBacks.Add(badgeBack);
+                buildLinkNames.Add(UIFactory.Text(UIFactory.Fill("Name", badge), "", 22, TextAnchor.MiddleCenter, Art.Hex("10151F"), true));
+                buildLinkBadges.Add(badge.gameObject);
+                badge.gameObject.SetActive(false);
+
                 // Locked cover: dark veil, padlock and the mission that opens it.
                 var veil = UIFactory.Fill("Locked", card);
                 UIFactory.Image(veil, new Color(0.05f, 0.07f, 0.1f, 0.8f), false);
@@ -339,6 +411,9 @@ namespace Corehold
             string[] names = { Loc.T("ui.damage"), Loc.T("ui.rate"), Loc.T("ui.range") };
             for (int i = 0; i < 3; i++)
                 statBars[i] = StatRow(panel, names[i], -196 - i * 64);
+            towerLinks = UIFactory.Text(UIFactory.Rect("Links", panel, new Vector2(0, 0), Vector2.one, new Vector2(30, 324), new Vector2(-24, -396)),
+                "", 28, TextAnchor.MiddleLeft, UIFactory.TextMain);
+            towerLinks.supportRichText = true;
 
             var upgrade = UIFactory.Button(UIFactory.Rect("UpgradeButton", panel, Vector2.zero, new Vector2(1, 0), new Vector2(24, 172), new Vector2(-24, 310)),
                 UIFactory.Go, out upgradeLabel, "", 38);
@@ -406,20 +481,21 @@ namespace Corehold
         // "New enemy" / "New tower" card shown when a mission starts with something new; the game waits behind it.
         void BuildIntroPanel(Transform canvas)
         {
-            var card = Overlay("IntroPanel", canvas, out introPanel, 640, out introHeader);
+            var card = Overlay("IntroPanel", canvas, out introPanel, 690, out introHeader, 900f);
             introKind = UIFactory.Text(UIFactory.Rect("Kind", card, new Vector2(0, 1), Vector2.one, new Vector2(0, -110), Vector2.zero),
                 "", 52, TextAnchor.MiddleCenter, UIFactory.TextMain, true);
             var bubble = UIFactory.Box("Bubble", card, new Vector2(0.5f, 1), new Vector2(0, -130), new Vector2(230, 230));
             bubble.pivot = new Vector2(0.5f, 1f);
             UIFactory.Icon(bubble, Art.Disc).color = Shade;
             introIcon = Centered(UIFactory.Icon(UIFactory.Box("Icon", bubble, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(220, 220)), Art.Coin));
+            introIcon2 = Centered(UIFactory.Icon(UIFactory.Box("Icon2", bubble, new Vector2(0.5f, 0.5f), new Vector2(60, -20), new Vector2(170, 170)), Art.Coin));
             introName = UIFactory.Text(UIFactory.Box("Name", card, new Vector2(0.5f, 1), new Vector2(0, -372), new Vector2(760, 60)),
                 "", 48, TextAnchor.MiddleCenter, Art.Palette.Gold, true);
             introName.rectTransform.pivot = new Vector2(0.5f, 1f);
-            introInfo = UIFactory.Text(UIFactory.Box("Info", card, new Vector2(0.5f, 1), new Vector2(0, -432), new Vector2(740, 60)),
+            introInfo = UIFactory.Text(UIFactory.Box("Info", card, new Vector2(0.5f, 1), new Vector2(0, -432), new Vector2(840, 96)),
                 "", 30, TextAnchor.MiddleCenter, UIFactory.TextMain);
             introInfo.rectTransform.pivot = new Vector2(0.5f, 1f);
-            CardButton(card, "IntroOk", Loc.T("ui.got_it"), UIFactory.Go, -510, NextIntro);
+            CardButton(card, "IntroOk", Loc.T("ui.got_it"), UIFactory.Go, -552, NextIntro);
             introPanel.SetActive(false);
         }
 
@@ -428,9 +504,10 @@ namespace Corehold
             introQueue.Clear();
             var level = game.Level;
             if (game.Endless || level == null) return;
-            if (level.newEnemy != null) introQueue.Enqueue((true, level.newEnemy));
+            if (level.newEnemy != null) introQueue.Enqueue((IntroKind.Enemy, level.newEnemy));
             foreach (var t in game.Balance.towers)
-                if (level.number > 1 && game.Balance.campaign.TowerLevel(t.id) == level.number) introQueue.Enqueue((false, t.id));
+                if (level.number > 1 && game.Balance.campaign.TowerLevel(t.id) == level.number) introQueue.Enqueue((IntroKind.Tower, t.id));
+            foreach (var l in NewLinks(level.number)) introQueue.Enqueue((IntroKind.Link, l.id));
             NextIntro();
         }
 
@@ -445,10 +522,26 @@ namespace Corehold
                 }
                 return;
             }
-            var (enemy, id) = introQueue.Dequeue();
+            var (kind, id) = introQueue.Dequeue();
             introPanel.SetActive(true);
             Time.timeScale = 0f;
-            if (enemy)
+            introIcon.rectTransform.anchoredPosition = Vector2.zero;
+            introIcon.rectTransform.sizeDelta = new Vector2(220, 220);
+            introIcon2.gameObject.SetActive(kind == IntroKind.Link);
+            if (kind == IntroKind.Link)
+            {
+                // Both towers side by side, the link's name and what it does.
+                var c = System.Array.Find(game.Balance.links.combos, x => x.id == id);
+                introKind.text = Loc.T("ui.new_link");
+                introHeader.color = MeshBuilder.Shade(Art.Hex(c.color), 0.75f);
+                introIcon.sprite = Icons.Tower(c.a, 0);
+                introIcon.rectTransform.anchoredPosition = new Vector2(-60, 20);
+                introIcon.rectTransform.sizeDelta = new Vector2(170, 170);
+                introIcon2.sprite = Icons.Tower(c.b, 0);
+                introName.text = Loc.T("link." + id);
+                introInfo.text = Loc.F("ui.link_pair", Loc.T("tower." + c.a), Loc.T("tower." + c.b), LinkEffects(c)) + "\n" + Loc.T("ui.link_how");
+            }
+            else if (kind == IntroKind.Enemy)
             {
                 var e = game.Balance.Enemy(id);
                 introKind.text = Loc.T(e.boss ? "ui.boss_incoming" : "ui.new_enemy");
@@ -755,6 +848,7 @@ namespace Corehold
             foreach (var t in game.Balance.towers)
                 if (game.Balance.campaign.TowerLevel(t.id) == level.number && level.number > 1) news.Add(Loc.F("ui.new_tower_line", Loc.T("tower." + t.id)));
             if (boss != null && boss != level.newEnemy) news.Add(Loc.F("ui.boss_line", Loc.T("enemy." + boss)));
+            foreach (var l in NewLinks(level.number)) news.Add(Loc.F("ui.new_link_line", Loc.T("link." + l.id)));
             infoBoss.text = string.Join("\n", news);
 
             var types = new List<string>();
@@ -774,6 +868,15 @@ namespace Corehold
 
             levelInfo.SetActive(true);
             if (game.Map != null) game.Map.InputEnabled = false;
+        }
+
+        // Links that become possible in this mission (both towers available for the first time).
+        IEnumerable<LinkConfig> NewLinks(int mission)
+        {
+            var links = game.Balance.links;
+            if (links?.combos == null) yield break;
+            foreach (var l in links.combos)
+                if (l.Unlock(game.Balance.campaign) == mission) yield return l;
         }
 
         void CloseLevelInfo()
@@ -924,6 +1027,7 @@ namespace Corehold
         {
             UpdateFps();
             UpdateNodes();
+            UpdateLinkBanner();
             refreshTimer += Time.unscaledDeltaTime;
             if (refreshTimer >= RefreshInterval) Refresh();
         }
@@ -1006,6 +1110,13 @@ namespace Corehold
                 bool can = game.CanBuild(towers[i].id);
                 ((Image)buildButtons[i].targetGraphic).color = can ? UIFactory.CardColor : UIFactory.DisabledColor;
                 buildCosts[i].color = can ? Art.Palette.Gold : Art.Palette.Danger;
+                var link = game.IsTowerUnlocked(towers[i].id) ? game.PreviewLink(game.Selected, towers[i].id) : null;
+                buildLinkBadges[i].SetActive(link != null);
+                if (link != null)
+                {
+                    buildLinkNames[i].text = Loc.T("link." + link.id);
+                    buildLinkBacks[i].color = Art.Hex(link.color);
+                }
             }
         }
 
@@ -1023,9 +1134,10 @@ namespace Corehold
 
             bool maxed = t.level >= type.maxLevel;
             int next = maxed ? t.level : t.level + 1;
-            SetStat(statBars[0], Formulas.TowerDamage(type, t.level), Formulas.TowerDamage(type, next), maxDamage, "0");
-            SetStat(statBars[1], Formulas.TowerFireRate(type, t.level), Formulas.TowerFireRate(type, next), maxRate, "0.0");
-            SetStat(statBars[2], Formulas.TowerRange(type, t.level), Formulas.TowerRange(type, next), maxRange, "0.0");
+            SetStat(statBars[0], Formulas.TowerDamage(t, t.level), Formulas.TowerDamage(t, next), maxDamage, "0");
+            SetStat(statBars[1], Formulas.TowerFireRate(t, t.level), Formulas.TowerFireRate(t, next), maxRate, "0.0");
+            SetStat(statBars[2], Formulas.TowerRange(t, t.level), Formulas.TowerRange(t, next), maxRange, "0.0");
+            RefreshTowerLinks(t);
 
             if (maxed)
             {
@@ -1038,6 +1150,28 @@ namespace Corehold
                 upgradeImage.color = game.CanUpgrade ? UIFactory.Go : UIFactory.DisabledColor;
             }
             sellLabel.text = $"{Loc.T("ui.sell")}   <color=#FFE08A>+{Formulas.SellValue(t.spent, game.Balance.economy)}</color>";
+        }
+
+        // Active links with their effects, or which towers this one can link with.
+        void RefreshTowerLinks(Tower t)
+        {
+            linkText.Clear();
+            foreach (var l in t.links)
+            {
+                if (linkText.Length > 0) linkText.Append('\n');
+                linkText.Append("<color=#").Append(l.config.color).Append('>').Append(Loc.T("link." + l.config.id)).Append("</color>  ")
+                    .Append(LinkEffects(l.config));
+            }
+            if (t.links.Count == 0 && game.Balance.links?.combos != null)
+            {
+                var partners = new List<string>();
+                foreach (var c in game.Balance.links.combos)
+                    if (c.Has(t.type.id) && game.IsTowerUnlocked(c.Partner(t.type.id)))
+                        partners.Add(Loc.T("tower." + c.Partner(t.type.id)));
+                if (partners.Count > 0)
+                    linkText.Append("<color=#9AA4B2>").Append(Loc.F("ui.links_with", string.Join(", ", partners))).Append("</color>");
+            }
+            towerLinks.text = linkText.ToString();
         }
 
         // Bars use a square-root scale so cheap towers still show a visible bar next to the sniper.

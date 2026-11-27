@@ -17,6 +17,7 @@ namespace Corehold
         public EndlessConfig endless;
         public CampaignConfig campaign;
         public AdsConfig ads;
+        public LinksConfig links;
 
         public EnemyConfig Enemy(string id) =>
             Array.Find(enemies, e => e.id == id) ?? throw new InvalidOperationException($"balance.json: unknown enemy '{id}'");
@@ -97,6 +98,45 @@ namespace Corehold
         public int upgradeCost;
         public float upgradeCostGrowth;
         public int maxLevel;            // number of upgrades available
+    }
+
+    // Links: two different towers on nearby pads form a named combo (see "links" in balance.json).
+    // Every effect applies to both towers of the pair; a tower takes part in at most maxPerTower links.
+    [Serializable]
+    public class LinksConfig
+    {
+        public float range;             // max distance between the two pads
+        public int maxPerTower;
+        public float igniteTime;        // how long "ignite" burns last
+        public float chillTime;         // how long "chill" slows last
+        public LinkConfig[] combos;
+
+        public LinkConfig Find(string x, string y)
+        {
+            if (combos == null || x == y) return null;
+            foreach (var c in combos)
+                if ((c.a == x && c.b == y) || (c.a == y && c.b == x)) return c;
+            return null;
+        }
+    }
+
+    [Serializable]
+    public class LinkConfig
+    {
+        public string id;               // localization key link.<id>
+        public string a, b;             // tower ids
+        public string color;            // hex colour of the cable and the banner
+        public float damage, rate, range;       // bonus shares (0.25 = +25%)
+        public float ignite;            // hits set enemies on fire with this many damage per second
+        public float shatter;           // bonus damage share against slowed enemies
+        public float chill;             // hits slow enemies by this share
+        public int chain;               // extra chain-lightning jumps
+        public bool hitsAir;            // ground-only towers can also hit aircraft
+
+        // First campaign mission where both towers are available.
+        public int Unlock(CampaignConfig c) => Mathf.Max(c.TowerLevel(a), c.TowerLevel(b));
+        public bool Has(string tower) => a == tower || b == tower;
+        public string Partner(string tower) => a == tower ? b : a;
     }
 
     [Serializable]
@@ -211,6 +251,13 @@ namespace Corehold
 
         public static int SellValue(int totalSpent, EconomyConfig e) =>
             Mathf.FloorToInt(totalSpent * e.sellRefund);
+
+        // A built tower's stats including the bonuses of its links.
+        public static float TowerDamage(Tower t, int level) => TowerDamage(t.type, level) * (1f + t.linkDamage);
+        public static float TowerFireRate(Tower t, int level) => TowerFireRate(t.type, level) * (1f + t.linkRate);
+        public static float TowerRange(Tower t, int level) => TowerRange(t.type, level) * (1f + t.linkRange);
+        public static int ChainTargets(Tower t) => ChainTargets(t.type, t.level) + t.linkChain;
+        public static float Shatter(float damage, float shatter, bool slowed) => slowed ? damage * (1f + shatter) : damage;
 
         public static float Burn(TowerConfig t, int level) => t.burn + t.burnPerLevel * level;
         public static int ChainTargets(TowerConfig t, int level) => t.chain + level;
