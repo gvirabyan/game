@@ -32,7 +32,7 @@ workflows:
     scripts:
       - name: Fetch Git LFS files (UnityRuntime, *.a)
         script: |
-          git lfs install && git lfs pull
+          cd "$CM_BUILD_DIR" && git lfs install && git lfs pull
       - name: Build number = latest App Store / TestFlight build + 1
         script: |
           LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APP_ID" || echo 0)
@@ -42,16 +42,16 @@ workflows:
           echo "BUILD_NUMBER=$BUILD_NUMBER" >> $CM_ENV
           # The Unity export has no apple-generic versioning (agvtool would not work) and a literal
           # CFBundleVersion in Info.plist, so set it there directly.
-          cd Builds/iOS
+          cd "$CM_BUILD_DIR/Builds/iOS"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" Info.plist
           echo "CFBundleVersion = $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist)"
       - name: CocoaPods (AdMob, Unity Ads adapter, UMP; Firebase comes via Swift Package Manager)
         script: |
-          cd Builds/iOS && pod install --repo-update
+          cd "$CM_BUILD_DIR/Builds/iOS" && pod install --repo-update
       - name: Apply signing profiles
-        script: xcode-project use-profiles --project "$XCODE_PROJECT"
+        script: cd "$CM_BUILD_DIR" && xcode-project use-profiles --project "$XCODE_PROJECT"
       - name: Build IPA
-        script: xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+        script: cd "$CM_BUILD_DIR" && xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
     artifacts:
       - build/ios/ipa/*.ipa
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
