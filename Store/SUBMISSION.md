@@ -14,7 +14,7 @@ Repository: https://github.com/gvirabyan/game (public). Store assets live in its
 |---|---|
 | App name | **Bastion Road** (fallback if taken on the App Store: `Bastion Road: Tower Defense`) |
 | Bundle ID (iOS) / package name (Android) | `com.virabyan.bastionroad` |
-| Version (marketing) | `1.0.0` |
+| Version (marketing) | `1.1.0` (1.0.0 was rejected under 4.3(a); see `RESUBMIT-4.3.md`) |
 | Android versionCode of the current AAB | `4` (every new upload needs a higher number) |
 | iOS build number | set automatically by Codemagic (latest App Store/TestFlight build + 1) |
 | Developer / seller name | Virabyan |
@@ -206,7 +206,7 @@ ads. The game works the same either way."). SKAdNetwork IDs added by the AdMob p
 | Field | Value |
 |---|---|
 | Name (30) | Bastion Road |
-| Subtitle (30) | Hold the road. Defend the base. |
+| Subtitle (30) | Link towers. Stop the convoy. |
 | Primary category | **Games** → subcategories **Strategy**, **Casual** |
 | Secondary category | none (or Entertainment) |
 | Content rights | Does not contain, show or access third-party content (all assets original; ads are served by AdMob) |
@@ -236,12 +236,12 @@ ads. The game works the same either way."). SKAdNetwork IDs added by the AdMob p
   browsing/search history, purchases.
 
 ### Version page
-- **Promotional text (170):** 100 hand-crafted missions across grasslands, desert, snow and autumn forests. Build, upgrade and combine 8 towers to stop the convoy before it reaches your HQ.
+- **Promotional text (170):** New in 1.1: Links. Build two towers side by side and they team up: Crossfire, Napalm, Thermal Shock and 12 more combos that change how you defend every road.
 - **Description:** English description in §10.
-- **Keywords (100):** `tower,defense,td,strategy,towers,base,army,tank,offline,war,defend,convoy,lowpoly,missions`
+- **Keywords (100):** `synergy,combo,tower defense,strategy,tactics,offline,lowpoly,army,tank,flamethrower,tesla,mortar`
 - **Support URL / Marketing URL:** see §1.
-- **Screenshots:** 6.7"/6.9" iPhone display: `Store/screenshots/iphone-6.7/01–05.png` (2796×1290, landscape);
-  6.1"/6.3" display: `Store/screenshots/iphone-6.1/01–05.png` (2556×1179, landscape).
+- **Screenshots:** 6.7"/6.9" iPhone display: `Store/screenshots/iphone-6.7/01–06.png` (2796×1290, landscape);
+  6.1"/6.3" display: `Store/screenshots/iphone-6.1/01–06.png` (2556×1179, landscape).
   No iPad screenshots needed (iPhone-only build).
 - **App icon:** inside the build (1024×1024, no transparency).
 - **Sign-in required:** No. **Demo account:** not needed.
@@ -253,30 +253,19 @@ ads. The game works the same either way."). SKAdNetwork IDs added by the AdMob p
 ## 10. Store texts
 
 ### English
-**Description:**
-Enemy convoys are rolling down the road toward your headquarters. Hold the line.
-
-Bastion Road is a classic tower defense game with a clean low-poly look, made for one-handed play in landscape.
-
-• 100 campaign missions across four regions: grasslands, desert, snow and autumn forest
-• 8 towers: machine gun, cannon, missiles, flamethrower, tesla, mortar, sniper and cryo — each upgrades and changes its look
-• 17 enemy types — soldiers, jeeps, drones, tanks, helicopters, jets, mechs — and a boss every ten missions
-• A new enemy every few missions and new towers to unlock as you advance
-• Earn up to three stars per mission
-• Endless mode: how many waves can you survive?
-• Pinch to zoom, speed up waves, play offline
-• Free to play, no in-app purchases
-• 16 languages
+**Description:** see `RESUBMIT-4.3.md` §2 (built around Links; the old "classic tower defense" text is retired).
 
 ### Русский
-**Подзаголовок:** Удержи дорогу. Защити базу.
+**Подзаголовок:** Свяжи башни. Останови колонну.
 
 **Краткое описание (Google Play):** Строй башни и останови колонну: 100 миссий, 8 башен, боссы и бесконечный режим.
 
 **Описание:**
 Вражеские колонны движутся по дороге к твоему штабу. Удержи рубеж.
 
-Bastion Road — классическая tower defense в чистом low-poly стиле, для игры одной рукой в горизонтальном режиме.
+Главная фишка — связки: две разные башни на соседних площадках соединяются светящимся кабелем и получают общий комбо-эффект. Пулемёт и пушка дают «Перекрёстный огонь», огнемёт превращает снаряды пушки в «Напалм», крио и снайпер — «Глубокую заморозку». У башни не больше двух связок, так что каждая площадка — это выбор.
+
+• 15 связок со своими эффектами: темп, дальность, поджог, лишние прыжки молнии, урон по замороженным, пушки против авиации
 
 • 100 миссий кампании в четырёх регионах: луга, пустыня, снега и осенний лес
 • 8 башен: пулемёт, пушка, ракеты, огнемёт, тесла, миномёт, снайпер и крио — каждая улучшается и меняет облик
@@ -292,17 +281,7 @@ Bastion Road — классическая tower defense в чистом low-poly
 
 ## 11. Notes for App Review (paste as is)
 
-Bastion Road is an original game made from scratch by an independent developer. It uses no templates, purchased
-source code or asset packs: all 3D models, UI graphics, sound effects and music are generated procedurally by the
-game's own code at startup. Content: a 100-mission campaign (4 regions, 17 enemy types including bosses, 8 upgradable
-towers) and an Endless mode. No account or login is needed and the game is fully playable offline.
-
-Ads: AdMob (with Unity Ads mediation). Interstitials appear only between missions (from mission 4, at most every second
-mission). An optional rewarded ad on the defeat screen gives +5 lives to continue. The Google UMP consent form and the
-App Tracking Transparency prompt are shown before personalised ads. Analytics: Firebase.
-
-How to test: tap mission 1 on the map, tap Play, tap an empty pad to build a tower, tap the green wave button to call
-the next wave. Endless mode is the orange button at the top right.
+See `RESUBMIT-4.3.md` §3 (updated for 1.1.0 and Links). The App Review Board appeal is in §4 of that file.
 
 ---
 
