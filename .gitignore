@@ -65,3 +65,4 @@ sysinfo.txt
 /Assets/Plugins/Android/FirebaseApp.androidlib/
 /Assets/Plugins/Android/FirebaseApp.androidlib.meta
 /Assets/StreamingAssets/google-services-desktop.json*
+hosting/.firebase/
