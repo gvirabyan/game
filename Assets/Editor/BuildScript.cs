@@ -128,7 +128,9 @@ public static class BuildScript
 }
 
 #if UNITY_IOS
-// The game uses no encryption beyond what iOS provides, so App Store Connect stops asking about export compliance.
+// Info.plist and Xcode project tweaks for the App Store build.
+// NSUserTrackingUsageDescription is NOT set here: Google Mobile Ads writes it from its settings asset
+// (ProjectSetup.TrackingDescription), so there is exactly one source for it.
 static class IOSPostBuild
 {
     [UnityEditor.Callbacks.PostProcessBuild]
@@ -138,8 +140,23 @@ static class IOSPostBuild
         var plistPath = Path.Combine(path, "Info.plist");
         var plist = new UnityEditor.iOS.Xcode.PlistDocument();
         plist.ReadFromFile(plistPath);
-        plist.root.SetBoolean("ITSAppUsesNonExemptEncryption", false);
+        var root = plist.root;
+        // The game uses no encryption beyond what iOS provides, so App Store Connect stops asking about export compliance.
+        root.SetBoolean("ITSAppUsesNonExemptEncryption", false);
+        // Firebase Analytics collects nothing until the App Tracking Transparency answer (Analytics.InitAfterTracking
+        // enables it and grants ad consent only if tracking was allowed).
+        root.SetBoolean("FIREBASE_ANALYTICS_COLLECTION_ENABLED", false);
+        root.SetBoolean("GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE", false);
+        root.SetBoolean("GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA", false);
+        root.SetBoolean("GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS", false);
         plist.WriteToFile(plistPath);
+
+        // com.unity.ads.ios-support loads AppTrackingTransparency at runtime (dlopen); link it explicitly as well.
+        var projectPath = UnityEditor.iOS.Xcode.PBXProject.GetPBXProjectPath(path);
+        var project = new UnityEditor.iOS.Xcode.PBXProject();
+        project.ReadFromFile(projectPath);
+        project.AddFrameworkToProject(project.GetUnityFrameworkTargetGuid(), "AppTrackingTransparency.framework", true);
+        project.WriteToFile(projectPath);
     }
 }
 #endif

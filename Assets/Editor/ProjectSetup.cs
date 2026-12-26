@@ -17,7 +17,7 @@ public static class ProjectSetup
     public const string AdMobAndroidAppId = "ca-app-pub-9425467580147795~6839484821";
     const string AdMobTestAndroidAppId = "ca-app-pub-3940256099942544~3347511713";
     const string AdMobTestIosAppId = "ca-app-pub-3940256099942544~1458002511";
-    const string TrackingDescription = "Your data will be used to show you more relevant ads. The game works the same either way.";
+    const string TrackingDescription = "Your data will be used to show you more relevant ads.";
 
     public static void Run()
     {
@@ -37,7 +37,7 @@ public static class ProjectSetup
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
         PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
-        PlayerSettings.iOS.buildNumber = "1";
+        PlayerSettings.iOS.buildNumber = "3"; // 1.1.0 (3): ATT fix after the 5.1.2(i) rejection; BuildIOS takes $BUILD_NUMBER when set
         PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly; // landscape phone game; no iPad screenshots needed
         PlayerSettings.iOS.requiresFullScreen = true; // landscape-only game: opt out of iPad multitasking
         PlayerSettings.iOS.hideHomeButton = true;
