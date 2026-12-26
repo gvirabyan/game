@@ -22,7 +22,7 @@ workflows:
         XCODE_PROJECT: Builds/iOS/Unity-iPhone.xcodeproj
         XCODE_WORKSPACE: Builds/iOS/Unity-iPhone.xcworkspace
         XCODE_SCHEME: Unity-iPhone
-      xcode: latest
+      xcode: 26.6
       cocoapods: default
     triggering:
       events:
@@ -70,6 +70,7 @@ workflows:
         script: cd "$CM_BUILD_DIR" && xcode-project build-ipa --workspace "$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
     artifacts:
       - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
       - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
     publishing:
       app_store_connect:
