@@ -1724,6 +1724,8 @@ struct Ads_tEFEF64F316F851BCD224125CBFD1B9DE4404AF65  : public MonoBehaviour_t53
 	float ___retryRewardedAt;
 	float ___lastInterstitialTime;
 	int32_t ___resultsSinceInterstitial;
+	bool ___trackingResolved;
+	bool ___trackingRequested;
 };
 struct Game_tDF14519706BA4018C4B2245A230BD1D863BC505C  : public MonoBehaviour_t532A11E69716D348D8AA7F854AFCBFCB8AD17F71
 {
@@ -2392,6 +2394,7 @@ struct Ads_tEFEF64F316F851BCD224125CBFD1B9DE4404AF65_StaticFields
 {
 	Ads_tEFEF64F316F851BCD224125CBFD1B9DE4404AF65* ___U3CInstanceU3Ek__BackingField;
 	Action_tD00B0A84D7945E50C2DFFC28EFEE6ED44ED2AD07* ___Changed;
+	int32_t ___trackingAnswer;
 	float ___savedTimeScale;
 };
 struct Game_tDF14519706BA4018C4B2245A230BD1D863BC505C_StaticFields

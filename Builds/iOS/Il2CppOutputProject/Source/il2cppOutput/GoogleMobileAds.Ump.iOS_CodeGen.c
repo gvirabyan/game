@@ -145,9 +145,9 @@ static Il2CppMethodPointer s_methodPointers[65] =
 };
 static const Il2CppTokenIndexMethodTuple s_reversePInvokeIndices[3] = 
 {
-	{ 0x06000007, 35,  (void**)&ConsentFormClient_ConsentFormLoadCompletionHandler_m3161FC8CDF3BDB16015D91FA7ED7035655DE5BFD_RuntimeMethod_var, 0 },
-	{ 0x06000008, 36,  (void**)&ConsentFormClient_ConsentFormPresentCompletionHandler_m04F646ACFA0B3B5CDAC0554D1EFAC5EC039F765B_RuntimeMethod_var, 0 },
-	{ 0x0600001F, 37,  (void**)&ConsentInformationClient_ConsentInfoUpdateCallback_m01A1B5982AE827C301F4BA2A0801A2A3E13577D6_RuntimeMethod_var, 0 },
+	{ 0x06000007, 36,  (void**)&ConsentFormClient_ConsentFormLoadCompletionHandler_m3161FC8CDF3BDB16015D91FA7ED7035655DE5BFD_RuntimeMethod_var, 0 },
+	{ 0x06000008, 37,  (void**)&ConsentFormClient_ConsentFormPresentCompletionHandler_m04F646ACFA0B3B5CDAC0554D1EFAC5EC039F765B_RuntimeMethod_var, 0 },
+	{ 0x0600001F, 38,  (void**)&ConsentInformationClient_ConsentInfoUpdateCallback_m01A1B5982AE827C301F4BA2A0801A2A3E13577D6_RuntimeMethod_var, 0 },
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_GoogleMobileAds_Ump_iOS_CodeGenModule;
 const Il2CppCodeGenModule g_GoogleMobileAds_Ump_iOS_CodeGenModule = 

@@ -25,17 +25,25 @@
     <key>CFBundleShortVersionString</key>
     <string>1.1.0</string>
     <key>CFBundleVersion</key>
-    <string>1</string>
+    <string>3</string>
+    <key>FIREBASE_ANALYTICS_COLLECTION_ENABLED</key>
+    <false />
     <key>GADApplicationIdentifier</key>
     <string>ca-app-pub-9425467580147795~3320051370</string>
     <key>GADUUnityVersion</key>
     <string>6000.6.5f1</string>
+    <key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS</key>
+    <false />
+    <key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE</key>
+    <false />
+    <key>GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA</key>
+    <false />
     <key>ITSAppUsesNonExemptEncryption</key>
     <false />
     <key>LSRequiresIPhoneOS</key>
     <true />
     <key>NSUserTrackingUsageDescription</key>
-    <string>Your data will be used to show you more relevant ads. The game works the same either way.</string>
+    <string>Your data will be used to show you more relevant ads.</string>
     <key>SKAdNetworkItems</key>
     <array>
       <dict>

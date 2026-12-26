@@ -444,22 +444,22 @@ static Il2CppMethodPointer s_methodPointers[208] =
 };
 static const Il2CppTokenIndexMethodTuple s_reversePInvokeIndices[16] = 
 {
-	{ 0x06000029, 42,  (void**)&Future_LongLong_SWIG_CompletionDispatcher_m7DE7F84A5C2C1E880323350EEF4A32F37F5C8E16_RuntimeMethod_var, 0 },
-	{ 0x06000092, 117,  (void**)&SWIGExceptionHelper_SetPendingApplicationException_m2B0AB19E8D1306013FE590412ACD01B0596A4714_RuntimeMethod_var, 0 },
-	{ 0x06000093, 121,  (void**)&SWIGExceptionHelper_SetPendingArithmeticException_m4BDB8E507E4FEE845B2B5FBE9D4785179DCA3CB8_RuntimeMethod_var, 0 },
-	{ 0x06000094, 122,  (void**)&SWIGExceptionHelper_SetPendingDivideByZeroException_m8B2D7309067734DDFFDDAC871ECE05441A9F3E58_RuntimeMethod_var, 0 },
-	{ 0x06000095, 124,  (void**)&SWIGExceptionHelper_SetPendingIndexOutOfRangeException_m46EF86B78B9AD9315AB080E74D07304A9A0A396A_RuntimeMethod_var, 0 },
-	{ 0x06000096, 125,  (void**)&SWIGExceptionHelper_SetPendingInvalidCastException_mE6F8527BAFBEA1912FE1B10BF0D596E5E495EEE9_RuntimeMethod_var, 0 },
-	{ 0x06000097, 126,  (void**)&SWIGExceptionHelper_SetPendingInvalidOperationException_m9CD09B98424EC3E062E432C3C206D3AE69454414_RuntimeMethod_var, 0 },
-	{ 0x06000098, 123,  (void**)&SWIGExceptionHelper_SetPendingIOException_mD8E9A519D07575197B994737DBB8E9AB9013EB87_RuntimeMethod_var, 0 },
-	{ 0x06000099, 127,  (void**)&SWIGExceptionHelper_SetPendingNullReferenceException_m7B2DBCC55FF4A5C47E1F3ED0407F497CBC34C16B_RuntimeMethod_var, 0 },
-	{ 0x0600009A, 128,  (void**)&SWIGExceptionHelper_SetPendingOutOfMemoryException_m00044029B0AF9EA89BA81D165B9675BA53DC8C91_RuntimeMethod_var, 0 },
-	{ 0x0600009B, 129,  (void**)&SWIGExceptionHelper_SetPendingOverflowException_mE3EFF07E3C360DD067AC4CEA7262C0BE3110EA56_RuntimeMethod_var, 0 },
-	{ 0x0600009C, 130,  (void**)&SWIGExceptionHelper_SetPendingSystemException_m432006C384375B4E8E9FE1C288ABE718685010C5_RuntimeMethod_var, 0 },
-	{ 0x0600009D, 118,  (void**)&SWIGExceptionHelper_SetPendingArgumentException_m7AE014F5346C9C110F27B6A84DB6364628C7C763_RuntimeMethod_var, 0 },
-	{ 0x0600009E, 119,  (void**)&SWIGExceptionHelper_SetPendingArgumentNullException_mCA209AB963400D16C2209AF8C070E7989878FA76_RuntimeMethod_var, 0 },
-	{ 0x0600009F, 120,  (void**)&SWIGExceptionHelper_SetPendingArgumentOutOfRangeException_mF5519A6AECA9D57E4D17F29E3077C653CCE43790_RuntimeMethod_var, 0 },
-	{ 0x060000B0, 131,  (void**)&SWIGStringHelper_CreateString_m97D654697C05045C5A841F0B497EB3A827FA7B57_RuntimeMethod_var, 0 },
+	{ 0x06000029, 43,  (void**)&Future_LongLong_SWIG_CompletionDispatcher_m7DE7F84A5C2C1E880323350EEF4A32F37F5C8E16_RuntimeMethod_var, 0 },
+	{ 0x06000092, 118,  (void**)&SWIGExceptionHelper_SetPendingApplicationException_m2B0AB19E8D1306013FE590412ACD01B0596A4714_RuntimeMethod_var, 0 },
+	{ 0x06000093, 122,  (void**)&SWIGExceptionHelper_SetPendingArithmeticException_m4BDB8E507E4FEE845B2B5FBE9D4785179DCA3CB8_RuntimeMethod_var, 0 },
+	{ 0x06000094, 123,  (void**)&SWIGExceptionHelper_SetPendingDivideByZeroException_m8B2D7309067734DDFFDDAC871ECE05441A9F3E58_RuntimeMethod_var, 0 },
+	{ 0x06000095, 125,  (void**)&SWIGExceptionHelper_SetPendingIndexOutOfRangeException_m46EF86B78B9AD9315AB080E74D07304A9A0A396A_RuntimeMethod_var, 0 },
+	{ 0x06000096, 126,  (void**)&SWIGExceptionHelper_SetPendingInvalidCastException_mE6F8527BAFBEA1912FE1B10BF0D596E5E495EEE9_RuntimeMethod_var, 0 },
+	{ 0x06000097, 127,  (void**)&SWIGExceptionHelper_SetPendingInvalidOperationException_m9CD09B98424EC3E062E432C3C206D3AE69454414_RuntimeMethod_var, 0 },
+	{ 0x06000098, 124,  (void**)&SWIGExceptionHelper_SetPendingIOException_mD8E9A519D07575197B994737DBB8E9AB9013EB87_RuntimeMethod_var, 0 },
+	{ 0x06000099, 128,  (void**)&SWIGExceptionHelper_SetPendingNullReferenceException_m7B2DBCC55FF4A5C47E1F3ED0407F497CBC34C16B_RuntimeMethod_var, 0 },
+	{ 0x0600009A, 129,  (void**)&SWIGExceptionHelper_SetPendingOutOfMemoryException_m00044029B0AF9EA89BA81D165B9675BA53DC8C91_RuntimeMethod_var, 0 },
+	{ 0x0600009B, 130,  (void**)&SWIGExceptionHelper_SetPendingOverflowException_mE3EFF07E3C360DD067AC4CEA7262C0BE3110EA56_RuntimeMethod_var, 0 },
+	{ 0x0600009C, 131,  (void**)&SWIGExceptionHelper_SetPendingSystemException_m432006C384375B4E8E9FE1C288ABE718685010C5_RuntimeMethod_var, 0 },
+	{ 0x0600009D, 119,  (void**)&SWIGExceptionHelper_SetPendingArgumentException_m7AE014F5346C9C110F27B6A84DB6364628C7C763_RuntimeMethod_var, 0 },
+	{ 0x0600009E, 120,  (void**)&SWIGExceptionHelper_SetPendingArgumentNullException_mCA209AB963400D16C2209AF8C070E7989878FA76_RuntimeMethod_var, 0 },
+	{ 0x0600009F, 121,  (void**)&SWIGExceptionHelper_SetPendingArgumentOutOfRangeException_mF5519A6AECA9D57E4D17F29E3077C653CCE43790_RuntimeMethod_var, 0 },
+	{ 0x060000B0, 132,  (void**)&SWIGStringHelper_CreateString_m97D654697C05045C5A841F0B497EB3A827FA7B57_RuntimeMethod_var, 0 },
 };
 IL2CPP_EXTERN_C const Il2CppCodeGenModule g_Firebase_Analytics_CodeGenModule;
 const Il2CppCodeGenModule g_Firebase_Analytics_CodeGenModule = 
