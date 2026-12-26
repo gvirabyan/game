@@ -46,16 +46,19 @@ workflows:
       - name: Fetch Git LFS files (UnityRuntime, *.a)
         script: |
           cd "$CM_BUILD_DIR" && git lfs install && git lfs pull
-      - name: Build number = latest App Store / TestFlight build + 1
+      - name: Build number = the exported one, or latest App Store / TestFlight build + 1 if that is higher
         script: |
           LATEST=$(app-store-connect get-latest-app-store-build-number "$APP_STORE_APP_ID" || echo 0)
           LATEST_TF=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID" || echo 0)
           [ "$LATEST_TF" -gt "$LATEST" ] && LATEST=$LATEST_TF
           BUILD_NUMBER=$((LATEST + 1))
-          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $CM_ENV
           # The Unity export has no apple-generic versioning (agvtool would not work) and a literal
-          # CFBundleVersion in Info.plist, so set it there directly.
+          # CFBundleVersion in Info.plist (PlayerSettings.iOS.buildNumber), so read and set it there directly.
           cd "$CM_BUILD_DIR/Builds/iOS"
+          EXPORTED=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist || echo 0)
+          echo "Exported CFBundleVersion: $EXPORTED, latest uploaded: $LATEST"
+          [ "$EXPORTED" -gt "$BUILD_NUMBER" ] 2>/dev/null && BUILD_NUMBER=$EXPORTED
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $CM_ENV
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD_NUMBER" Info.plist
           echo "CFBundleVersion = $(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' Info.plist)"
       - name: CocoaPods (AdMob, Unity Ads adapter, UMP; Firebase comes via Swift Package Manager)

@@ -21,7 +21,25 @@ namespace Corehold
         static bool ready;
 #endif
 
+        // Called at startup. On iOS Firebase waits for the App Tracking Transparency answer instead (Ads calls
+        // InitAfterTracking); Info.plist also keeps collection and ad consent off by default (IOSPostBuild).
         public static void Init()
+        {
+#if !UNITY_IOS
+            Start(true);
+#endif
+        }
+
+        // iOS: after the ATT step. tracking = the player allowed tracking; otherwise Firebase may only count
+        // gameplay events, with no advertising identifiers or ad signals.
+        public static void InitAfterTracking(bool tracking)
+        {
+#if UNITY_IOS
+            Start(tracking);
+#endif
+        }
+
+        static void Start(bool adConsent)
         {
 #if FIREBASE_LIVE
             FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
@@ -34,6 +52,16 @@ namespace Corehold
                 try
                 {
                     _ = FirebaseApp.DefaultInstance;
+#if UNITY_IOS
+                    var ad = adConsent ? ConsentStatus.Granted : ConsentStatus.Denied;
+                    FirebaseAnalytics.SetConsent(new System.Collections.Generic.Dictionary<ConsentType, ConsentStatus>
+                    {
+                        { ConsentType.AnalyticsStorage, ConsentStatus.Granted },
+                        { ConsentType.AdStorage, ad },
+                        { ConsentType.AdUserData, ad },
+                        { ConsentType.AdPersonalization, ad }
+                    });
+#endif
                     FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
                     ready = true;
                 }

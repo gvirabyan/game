@@ -2,13 +2,17 @@ using System;
 using GoogleMobileAds.Api;
 using GoogleMobileAds.Ump.Api;
 using UnityEngine;
+#if UNITY_IOS && !UNITY_EDITOR
+using Unity.Advertisement.IosSupport;
+#endif
 
 namespace Corehold
 {
     // AdMob (Google Mobile Ads) with Unity Ads as a mediation network (configured in the AdMob console; the
     // adapter package com.google.ads.mobile.mediation.unity only has to be installed).
-    // Flow: UMP consent (GDPR/US states; on iOS it also shows the ATT prompt if the IDFA message is set up in AdMob)
-    // -> MobileAds.Initialize -> preload one interstitial and one rewarded ad, reload after each show.
+    // Flow: UMP consent (GDPR/US states) -> iOS only: App Tracking Transparency alert (com.unity.ads.ios-support), skipped
+    // if GDPR consent was refused, ads and Firebase wait for the answer -> MobileAds.Initialize (also starts the Unity
+    // Ads mediation adapter) -> preload one interstitial and one rewarded ad, reload after each show.
     // Interstitials: only between missions (when leaving the result screen), see balance.json "ads" for frequency.
     // Rewarded: "+lives" revive on the defeat screen.
     // Development builds always use Google's test ad units (clicking your own live ads can get the account banned).
@@ -48,19 +52,86 @@ namespace Corehold
         {
             MobileAds.RaiseAdEventsOnUnityMainThread = true;
             MobileAds.SetiOSAppPauseOnBackground(true);
-            // Consent from an earlier session: start loading right away while the update runs.
+#if !UNITY_IOS
+            // Android: consent from an earlier session, start loading right away while the update runs.
+            // (iOS never starts ads before the ATT step, see AfterConsent.)
             if (ConsentInformation.CanRequestAds()) StartAds();
+#endif
             ConsentInformation.Update(new ConsentRequestParameters(), updateError =>
             {
                 if (updateError != null) Debug.LogWarning("[Ads] Consent update failed: " + updateError.Message);
                 ConsentForm.LoadAndShowConsentFormIfRequired(formError =>
                 {
                     if (formError != null) Debug.LogWarning("[Ads] Consent form: " + formError.Message);
-                    if (ConsentInformation.CanRequestAds()) StartAds();
+                    AfterConsent();
                     Changed?.Invoke();
                 });
             });
         }
+
+        // After the UMP (GDPR) step. Android: start ads. iOS: App Tracking Transparency first, ads only after the answer.
+        void AfterConsent()
+        {
+#if UNITY_IOS && !UNITY_EDITOR
+            if (trackingResolved)
+            {
+                if (ConsentInformation.CanRequestAds()) StartAds();
+                return;
+            }
+            if (trackingRequested) return;
+            var status = ATTrackingStatusBinding.GetAuthorizationTrackingStatus();
+            if (status == ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED
+                && ConsentInformation.CanRequestAds() && GdprAllowsTracking())
+            {
+                trackingRequested = true;
+                StartCoroutine(RequestTracking());
+            }
+            else FinishTracking(status);
+#else
+            if (ConsentInformation.CanRequestAds()) StartAds();
+#endif
+        }
+
+#if UNITY_IOS && !UNITY_EDITOR
+        bool trackingResolved, trackingRequested;
+        static volatile int trackingAnswer = -1; // written by the ATT callback (any thread), read in RequestTracking
+
+        // GDPR (TCF v2): if the regulation applies and the player did not consent to purpose 1 (store/access
+        // information on the device), do not ask for tracking at all. UMP stores these in NSUserDefaults.
+        static bool GdprAllowsTracking()
+        {
+            if (PlayerPrefs.GetInt("IABTCF_gdprApplies", 0) != 1) return true;
+            var purposes = PlayerPrefs.GetString("IABTCF_PurposeConsents", "");
+            return purposes.Length > 0 && purposes[0] == '1';
+        }
+
+        // The system ATT alert only appears while the app is active, so wait for focus and a moment after the
+        // UMP form has closed. Ads and analytics wait for the player's answer.
+        System.Collections.IEnumerator RequestTracking()
+        {
+            var status = ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED;
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                while (!Application.isFocused) yield return null;
+                yield return new WaitForSecondsRealtime(attempt == 0 ? 0.5f : 1f);
+                trackingAnswer = -1;
+                ATTrackingStatusBinding.RequestAuthorizationTracking(s => trackingAnswer = s);
+                while (trackingAnswer < 0) yield return null;
+                status = (ATTrackingStatusBinding.AuthorizationTrackingStatus)trackingAnswer;
+                // NOT_DETERMINED as an answer means the alert could not be shown (app was not active): try once more.
+                if (status != ATTrackingStatusBinding.AuthorizationTrackingStatus.NOT_DETERMINED) break;
+            }
+            Debug.Log("[Ads] ATT status: " + status);
+            FinishTracking(status);
+        }
+
+        void FinishTracking(ATTrackingStatusBinding.AuthorizationTrackingStatus status)
+        {
+            trackingResolved = true;
+            Analytics.InitAfterTracking(status == ATTrackingStatusBinding.AuthorizationTrackingStatus.AUTHORIZED);
+            if (ConsentInformation.CanRequestAds()) StartAds();
+        }
+#endif
 
         // GDPR requires a way to change the choice later: a "Privacy" button in Settings when this is true.
         public static bool PrivacyOptionsRequired =>
@@ -72,7 +143,7 @@ namespace Corehold
             ConsentForm.ShowPrivacyOptionsForm(error =>
             {
                 if (error != null) Debug.LogWarning("[Ads] Privacy options: " + error.Message);
-                if (ConsentInformation.CanRequestAds()) Instance.StartAds();
+                Instance.AfterConsent();
             });
         }
 

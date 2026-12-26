@@ -41,6 +41,13 @@
         "com.google.external-dependency-manager": "1.2.190"
       }
     },
+    "com.unity.ads.ios-support": {
+      "version": "1.3.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
     "com.unity.ext.nunit": {
       "version": "2.1.0",
       "depth": 1,

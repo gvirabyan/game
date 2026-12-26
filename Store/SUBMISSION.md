@@ -15,7 +15,7 @@ Repository: https://github.com/gvirabyan/game (public). Store assets live in its
 | App name | **Bastion Road** (fallback if taken on the App Store: `Bastion Road: Tower Defense`) |
 | Bundle ID (iOS) / package name (Android) | `com.virabyan.bastionroad` |
 | Version (marketing) | `1.1.0` (1.0.0 was rejected under 4.3(a); see `RESUBMIT-4.3.md`) |
-| Android versionCode of the current AAB | `4` (every new upload needs a higher number) |
+| Android versionCode of the current AAB | `5` (every new upload needs a higher number) |
 | iOS build number | set automatically by Codemagic (latest App Store/TestFlight build + 1) |
 | Developer / seller name | Virabyan |
 | Copyright | © 2026 Virabyan |
@@ -33,7 +33,7 @@ Repository: https://github.com/gvirabyan/game (public). Store assets live in its
 | Privacy policy | https://gvirabyan.github.io/game/privacy.html |
 | Support URL | https://github.com/gvirabyan/game/issues |
 | Marketing URL | none (leave empty) |
-| Developer website (Play) | none yet — see §12 (app-ads.txt) |
+| Developer website (Play, App Store Marketing URL) | https://bastion-road-td.web.app (Firebase Hosting, `hosting/`; serves /app-ads.txt) |
 
 ### Service IDs (not secret, for reference)
 | Service | Android | iOS |

@@ -31,6 +31,8 @@ repo still say Corehold. Store texts, graphics, screenshots and the full submiss
   Interstitials only when leaving the result screen; rewarded "+lives" revive on defeat. Ad unit ids + frequency in
   balance.json `ads`, app ids in `ProjectSetup` (AdMob settings asset). Dev builds use Google test units; an empty id in a
   release build disables that format. UMP consent first; "Privacy" button in Settings when required. In the editor no SDK runs.
+  iOS: after UMP the App Tracking Transparency alert (com.unity.ads.ios-support, code under `UNITY_IOS && !UNITY_EDITOR`;
+  skipped if GDPR consent was refused); MobileAds.Initialize and Firebase wait for the answer. Never start ads before it (5.1.2(i)).
 - Analytics: Firebase (`Analytics.cs`), only events at level boundaries. Compiled in only when `Assets/Firebase/google-services.json`
   / `GoogleService-Info.plist` exists (BuildScript sets `FIREBASE_CONFIGURED`). No IAP. The only save is `Progress.cs` (PlayerPrefs).
 - Packages: AdMob + adapter from OpenUPM (scoped registry), Firebase from tarballs in `Packages/tarballs`. Unity's EDM
@@ -77,7 +79,7 @@ $u = "C:\Program Files\Unity\Hub\Editor\6000.6.5f1\Editor\Unity.exe"; $P = "D:\C
 # (versionCode) higher than the last upload. The build clears the signing settings again afterwards.
 Get-Content D:\Keys\bastionroad-upload.txt | ? { $_ -match '=' } | % { $k,$v = $_ -split '=',2; Set-Item "env:$k" $v }; $env:BUILD_NUMBER = 2
 (Start-Process $u -ArgumentList '-batchmode','-quit','-nographics','-buildTarget','Android','-projectPath',$P,'-executeMethod','BuildScript.BuildAndroidRelease','-logFile',"$P\Logs\build-release.log" -Wait -PassThru).ExitCode
-# iOS: built on Codemagic only (codemagic.yaml, BuildScript.BuildIOS; push a tag v* to start). No iOS module locally.
+# iOS: Xcode export locally (iOS module installed), committed to ios-export; Codemagic signs + uploads on a v* tag. See Store/SUBMISSION.md "Releasing a new iOS build".
 
 # App icon + Play graphics from the 3D models (needs graphics: no -nographics). Assets\Icons, Store\.
 (Start-Process $u -ArgumentList '-batchmode','-quit','-buildTarget','Android','-projectPath',$P,'-executeMethod','AppIcon.Generate','-logFile',"$P\Logs\icon.log" -Wait -PassThru).ExitCode

@@ -73,3 +73,4 @@ sysinfo.txt
 
 # ios-export: Firebase framework folder name ends with .app (must come after the *.app rule)
 !/[Bb]uilds/iOS/Frameworks/com.google.firebase.app/
+hosting/.firebase/

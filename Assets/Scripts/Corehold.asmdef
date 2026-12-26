@@ -1,6 +1,6 @@
 {
     "name": "Corehold",
     "rootNamespace": "Corehold",
-    "references": [ "UnityEngine.UI" ],
+    "references": [ "UnityEngine.UI", "Unity.Advertisement.IosSupport" ],
     "autoReferenced": true
 }
